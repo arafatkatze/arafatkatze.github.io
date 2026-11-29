@@ -12,13 +12,16 @@ for the base, so the same check runs against a local build.
 """
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SITE = "https://arafatkatze.com"
 base = (sys.argv[1] if len(sys.argv) > 1 else SITE).rstrip("/")
-bust = "" if base != SITE else "?v=sitemapcheck"
+# Cloudflare caches HTML for up to ~2 hours; a fresh query string per run
+# skips it.
+bust = "" if base != SITE else f"?v=check{int(time.time())}"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
