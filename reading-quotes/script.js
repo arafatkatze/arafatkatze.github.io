@@ -38,6 +38,7 @@
   const BATCH = 36;
   let colEls = [];
   let colHeights = [];
+  let colGap = 26; // vertical gap between cards, read from .mcol in startRender
   let io = null;
 
   const COLORS = ["", "yellow", "orange", "blue"];
@@ -360,6 +361,8 @@
       colEls.push(col);
       colHeights.push(0);
     }
+    // keep the balancer in step with the CSS gap so columns stay even
+    if (colEls[0]) colGap = parseFloat(getComputedStyle(colEls[0]).rowGap) || colGap;
     rendered = 0;
     renderNextBatch();
   }
@@ -374,7 +377,7 @@
       const card = buildCard(filtered[i]);
       const c = shortestCol();
       colEls[c].appendChild(card);
-      colHeights[c] += card.offsetHeight + 20;
+      colHeights[c] += card.offsetHeight + colGap;
     }
     rendered = end;
     loadingMore.hidden = rendered >= filtered.length;

@@ -3,3 +3,6 @@ reddit.com
 youtube-nocookie\.com/embed/
 x.com
 rubyevents.org
+# preconnect hints point at bare font hosts, which 404 at the root
+^https://fonts\.googleapis\.com/$
+^https://fonts\.gstatic\.com/$
