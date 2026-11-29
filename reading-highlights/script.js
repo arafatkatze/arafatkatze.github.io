@@ -108,9 +108,16 @@
   function setup() {
     buildWorld();
     GL = initGL();
+    // the legend first: on phones resize() fits the galaxy above it
+    buildLegend();
     resize();
     buildSprites();
-    buildLegend();
+    // web fonts can change the legend's height once they arrive
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(() => {
+        resize();
+        requestDraw();
+      });
     bind();
     cam.dist = D0;
     lastInput = performance.now() - SPIN_IDLE_MS; // start orbiting right away
