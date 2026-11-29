@@ -357,7 +357,7 @@ ninja.data = [{
               window.location.href = "/projects/publicSpeaking/";
             },},{id: "projects-the-reading-map",
           title: 'The Reading Map',
-          description: "An interactive galaxy of 10,000+ reading highlights, placed by meaning (sentence embeddings → UMAP) and clustered into themes like love, money, fear, and writing. Hover a point to read the quote and where it&#39;s from; zoom, pan, and isolate a theme. Fast, self-contained, and mobile-friendly — with a banner back to the full quotes list and flashcards.",
+          description: "An interactive 3D galaxy of 10,000+ reading highlights, placed by meaning (sentence embeddings → 3D UMAP) and clustered into themes like love, money, fear, and writing. Rotate it, fly into it, hover a point to read the quote and where it&#39;s from, and click a theme to fly to it. Fast, self-contained, and mobile-friendly — with a banner back to the full quotes list and flashcards.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/readingMap/";
             },},{id: "projects-recursive-self-improvement-for-coding-agents",

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta
       name="description"
-      content="An interactive map of thousands of reading highlights, laid out by meaning and clustered into themes: hover to read, zoom to explore."
+      content="An interactive 3D galaxy of thousands of reading highlights, laid out by meaning and clustered into themes: rotate it, fly in, hover to read."
     >
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3d1">
   </head>
   <body data-theme="night">
     <!-- ====================== BANNER ====================== -->
@@ -22,7 +22,7 @@
       <div class="banner-left">
         <span class="banner-kicker">The Reading Room</span>
         <h1 class="banner-title">The Reading Map</h1>
-        <p class="banner-sub"><span id="countLabel">…</span> highlights, placed by meaning &amp; clustered into themes.</p>
+        <p class="banner-sub"><span id="countLabel">…</span> highlights, placed in 3D by meaning &amp; clustered into themes.</p>
       </div>
       <div class="banner-actions">
         <span class="banner-hint">Prefer to read?</span>
@@ -34,7 +34,14 @@
 
     <!-- ====================== MAP ====================== -->
     <main class="stage" id="stage">
-      <canvas id="map"></canvas>
+      <canvas id="bg" class="layer" aria-hidden="true"></canvas>
+      <canvas id="gl" class="layer" aria-hidden="true"></canvas>
+      <canvas
+        id="map"
+        tabindex="0"
+        role="img"
+        aria-label="A 3D galaxy of reading highlights grouped by theme. Drag or use the arrow keys to rotate, scroll or plus and minus to zoom, 0 to reset."
+      ></canvas>
 
       <!-- loading -->
       <div class="loading" id="loading">
@@ -65,11 +72,12 @@
         <button class="ctl" id="zoomIn" aria-label="Zoom in">+</button>
         <button class="ctl" id="zoomOut" aria-label="Zoom out">−</button>
         <button class="ctl ctl-reset" id="reset" aria-label="Reset view" title="Reset view">⤢</button>
+        <button class="ctl ctl-spin" id="spin" aria-label="Slow orbit" aria-pressed="true" title="Pause the slow orbit">‖</button>
       </div>
 
-      <div class="stage-hint" id="stageHint">drag to pan · scroll to zoom · hover a point to read</div>
+      <div class="stage-hint" id="stageHint">drag to rotate · scroll to fly in · shift-drag to pan · hover a point to read</div>
     </main>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3d1"></script>
   </body>
 </html>
