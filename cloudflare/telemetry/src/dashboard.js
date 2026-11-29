@@ -2,6 +2,9 @@
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// Only http(s) links; anything else (javascript:, data:) is shown as text.
+const safeHref = (u) => (/^https?:\/\//i.test(String(u ?? "")) ? esc(u) : "#");
+
 const KIND_LABEL = {
   ai_assistant: "AI assistant (live, for a person)",
   ai_search: "AI search crawler",
@@ -71,7 +74,7 @@ export async function renderDashboard(env, days) {
       2500
     )}</div><div class="cites">${JSON.parse(r.citations || "[]")
       .slice(0, 12)
-      .map((c) => `<a href="${esc(c)}">${esc(c.replace(/^https?:\/\//, "").slice(0, 60))}</a>`)
+      .map((c) => `<a href="${safeHref(c)}" rel="noreferrer">${esc(c.replace(/^https?:\/\//, "").slice(0, 60))}</a>`)
       .join("<br>")}</div></details></td>`;
   };
 
@@ -163,7 +166,7 @@ ${table(profileHits, [
 
 <h2>Pages AI bots read most</h2>
 ${table(aiPages, [
-  ["Path", (r) => `<a href="${esc(r.path)}">${esc(r.path)}</a>`],
+  ["Path", (r) => `<a href="${esc("/" + String(r.path).replace(/^[/\\]+/, ""))}">${esc(r.path)}</a>`],
   ["Requests", (r) => r.n],
   ["Different bots", (r) => r.agents],
 ])}
