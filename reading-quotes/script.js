@@ -38,11 +38,19 @@
   const BATCH = 36;
   let colEls = [];
   let colHeights = [];
+  let colGap = 26; // vertical gap between cards, read from .mcol in startRender
   let io = null;
 
   const COLORS = ["", "yellow", "orange", "blue"];
 
+  // Depth effects (pointer tilt, parallax) only where they help: a real mouse
+  // or trackpad, and no reduced-motion preference. Touch keeps flat cards.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const canTilt = () => finePointer.matches && !reduceMotion.matches;
+
   // ------- Load -------
+  initHeroDepth();
   showSkeleton();
   loadData()
     .then((d) => {
@@ -195,6 +203,9 @@
 
     $("themeToggle").addEventListener("click", toggleTheme);
 
+    bindCardTilt();
+    bindFlashTilt();
+
     // infinite scroll
     io = new IntersectionObserver(
       (entries) => {
@@ -219,6 +230,7 @@
     $("flashCard").addEventListener("click", () => {
       if (!swipeJustHappened) flashStep(1);
     });
+    flashFaces = [...$("flashCard").querySelectorAll(".flash-face")];
     $("flashShuffle").addEventListener("click", flashShuffle);
 
     // Swipe left/right to move, click/tap to advance. Pointer Events unify
@@ -349,6 +361,8 @@
       colEls.push(col);
       colHeights.push(0);
     }
+    // keep the balancer in step with the CSS gap so columns stay even
+    if (colEls[0]) colGap = parseFloat(getComputedStyle(colEls[0]).rowGap) || colGap;
     rendered = 0;
     renderNextBatch();
   }
@@ -363,7 +377,7 @@
       const card = buildCard(filtered[i]);
       const c = shortestCol();
       colEls[c].appendChild(card);
-      colHeights[c] += card.offsetHeight + 20;
+      colHeights[c] += card.offsetHeight + colGap;
     }
     rendered = end;
     loadingMore.hidden = rendered >= filtered.length;
@@ -387,6 +401,9 @@
     const card = document.createElement("article");
     card.className = "card";
     card.dataset.color = h[3];
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Open highlight from ${b[0]}`);
 
     const quote = document.createElement("p");
     quote.className = "card-quote";
@@ -408,6 +425,13 @@
     card.appendChild(quote);
     card.appendChild(meta);
     card.addEventListener("click", () => openSpotlight(hid));
+    card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openSpotlight(hid);
+      }
+    });
     return card;
   }
 
@@ -426,9 +450,18 @@
     $("spotBook").textContent = b[0];
     $("spotAuthor").textContent = author;
     $("spotCat").textContent = DATA.categories[b[2]];
-    $("spotlight").hidden = false;
+    const spot = $("spotlight");
+    if (spot.hidden) spotReturnFocus = document.activeElement;
+    spot.hidden = false;
     document.body.style.overflow = "hidden";
+    // replay the swing-in for each new passage
+    const sc = spot.querySelector(".spotlight-card");
+    sc.style.animation = "none";
+    void sc.offsetWidth;
+    sc.style.animation = "";
+    sc.focus({ preventScroll: true });
   }
+  let spotReturnFocus = null;
   let lastSpotHid = null;
   function showRandom() {
     reseed();
@@ -440,6 +473,8 @@
   function closeSpotlight() {
     $("spotlight").hidden = true;
     if ($("flash").hidden) document.body.style.overflow = "";
+    if (spotReturnFocus && document.contains(spotReturnFocus)) spotReturnFocus.focus({ preventScroll: true });
+    spotReturnFocus = null;
   }
   function copySpotlight() {
     const txt = `“${$("spotQuote").textContent}”\nFrom ${$("spotBook").textContent}${
@@ -463,6 +498,11 @@
   let flashPos = 0;
   let flashSeen = new Set();
   let swipeJustHappened = false;
+  // 3D flip: the card holds two faces. Each step writes the next passage onto
+  // the face pointing away and turns the card 180°, so it reads as a real card
+  // turning over. The angle accumulates so forward and back turn opposite ways.
+  let flashFaces = [];
+  let flashAngle = 0;
 
   function openFlash() {
     flashPool = filtered.length ? filtered.slice() : DATA.highlights.map((_, i) => i);
@@ -476,7 +516,7 @@
     $("flashScope").textContent = flashScopeLabel();
     $("flash").hidden = false;
     document.body.style.overflow = "hidden";
-    showFlash();
+    showFlash(0);
   }
   function flashScopeLabel() {
     const parts = [];
@@ -486,13 +526,21 @@
     if (state.favOnly) parts.push("favourites");
     return (parts.length ? parts.join(" · ") : "whole library") + ` · ${flashPool.length} cards · shuffled`;
   }
-  function showFlash() {
+  // dir: 1 = turn forward, -1 = turn back, 0 = replace in place (no turn)
+  function showFlash(dir) {
     const hid = flashHist[flashPos];
     const h = DATA.highlights[hid];
     const b = DATA.books[h[1]];
     const author = DATA.authors[b[1]] || "";
-    $("flashText").textContent = h[0];
-    $("flashBook").textContent = b[0] + (author ? ": " + author : "");
+    if (dir) flashAngle += dir > 0 ? -180 : 180;
+    const showing = (flashAngle / 180) % 2 === 0 ? 0 : 1;
+    const face = flashFaces[showing];
+    face.querySelector(".flash-text").textContent = h[0];
+    face.querySelector(".flash-book").textContent = b[0] + (author ? ": " + author : "");
+    face.scrollTop = 0;
+    face.setAttribute("aria-hidden", "false");
+    flashFaces[1 - showing].setAttribute("aria-hidden", "true");
+    $("flashCard").style.setProperty("--flip", flashAngle + "deg");
     $("flashPos").textContent = Math.min(flashPos + 1, flashPool.length);
   }
   function flashStep(dir) {
@@ -508,8 +556,15 @@
       }
     } else if (flashPos > 0) {
       flashPos--;
+    } else {
+      // already at the first card: nudge instead of turning
+      const card = $("flashCard");
+      card.classList.remove("nudge");
+      void card.offsetWidth;
+      card.classList.add("nudge");
+      return;
     }
-    showFlash();
+    showFlash(dir);
   }
   function flashShuffle() {
     reseed();
@@ -519,7 +574,7 @@
     flashSeen.add(start);
     flashPos = 0;
     $("flashScope").textContent = flashScopeLabel();
-    showFlash();
+    showFlash(1);
   }
   function closeFlash() {
     $("flash").hidden = true;
@@ -559,6 +614,109 @@
       e.preventDefault();
       searchInput.focus();
     }
+  }
+
+  // ------- Depth: hero parallax, card tilt, flashcard tilt -------
+  // All three write CSS custom properties from one requestAnimationFrame per
+  // frame; the transforms themselves live in style.css.
+  function initHeroDepth() {
+    const hero = $("hero");
+    if (!hero) return;
+    let raf = 0,
+      px = 0,
+      py = 0;
+    const paint = () => {
+      raf = 0;
+      hero.style.setProperty("--px", px.toFixed(3));
+      hero.style.setProperty("--py", py.toFixed(3));
+      const sy = Math.min(1, window.scrollY / Math.max(1, hero.offsetHeight));
+      hero.style.setProperty("--sy", sy.toFixed(3));
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    hero.addEventListener("pointermove", (e) => {
+      if (!canTilt()) return;
+      const r = hero.getBoundingClientRect();
+      px = (e.clientX - r.left) / r.width - 0.5;
+      py = (e.clientY - r.top) / r.height - 0.5;
+      queue();
+    });
+    hero.addEventListener("pointerleave", () => {
+      px = py = 0;
+      queue();
+    });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!reduceMotion.matches && window.scrollY < hero.offsetHeight * 1.5) queue();
+      },
+      { passive: true }
+    );
+  }
+
+  function bindCardTilt() {
+    let active = null,
+      raf = 0,
+      lastE = null;
+    const MAX = 7; // degrees
+    const paint = () => {
+      raf = 0;
+      if (!active || !lastE) return;
+      const r = active.getBoundingClientRect();
+      const x = (lastE.clientX - r.left) / r.width;
+      const y = (lastE.clientY - r.top) / r.height;
+      active.style.setProperty("--ry", ((x - 0.5) * 2 * MAX).toFixed(2) + "deg");
+      active.style.setProperty("--rx", ((0.5 - y) * 2 * MAX * 0.8).toFixed(2) + "deg");
+      active.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+      active.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+    };
+    const release = (card) => {
+      card.classList.remove("tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    };
+    masonry.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !canTilt()) return;
+      const card = e.target.closest(".card");
+      if (card !== active) {
+        if (active) release(active);
+        active = card;
+        if (active) active.classList.add("tilting");
+      }
+      lastE = e;
+      if (active && !raf) raf = requestAnimationFrame(paint);
+    });
+    masonry.addEventListener("pointerleave", () => {
+      if (active) release(active);
+      active = null;
+    });
+  }
+
+  function bindFlashTilt() {
+    const stage = document.querySelector(".flash-stage");
+    const tilt = $("flashTilt");
+    let raf = 0,
+      lastE = null;
+    const paint = () => {
+      raf = 0;
+      if (!lastE) return;
+      const r = tilt.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, ((lastE.clientX - r.left) / r.width - 0.5) * 2));
+      const y = Math.max(-1, Math.min(1, ((lastE.clientY - r.top) / r.height - 0.5) * 2));
+      tilt.style.setProperty("--ty", (x * 6).toFixed(2) + "deg");
+      tilt.style.setProperty("--tx", (-y * 5).toFixed(2) + "deg");
+    };
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !canTilt()) return;
+      lastE = e;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    stage.addEventListener("pointerleave", () => {
+      lastE = null;
+      tilt.style.removeProperty("--tx");
+      tilt.style.removeProperty("--ty");
+    });
   }
 
   // ------- Theme -------

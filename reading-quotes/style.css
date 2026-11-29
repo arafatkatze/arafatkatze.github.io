@@ -21,6 +21,17 @@
   --hl-blue: #7fb0dc;
   --shadow: 24px 32px 60px -32px rgba(60, 46, 20, 0.45);
   --shadow-sm: 0 10px 26px -18px rgba(60, 46, 20, 0.5);
+  /* layered depth: a tight contact shadow, a mid shadow, a long soft one */
+  --sh-rgb: 70, 52, 22;
+  --depth-1: 0 1px 1px rgba(var(--sh-rgb), 0.06), 0 2px 4px rgba(var(--sh-rgb), 0.05), 0 8px 18px -10px rgba(var(--sh-rgb), 0.25);
+  --depth-2: 0 1px 1px rgba(var(--sh-rgb), 0.05), 0 4px 8px rgba(var(--sh-rgb), 0.06), 0 16px 32px -14px rgba(var(--sh-rgb), 0.3),
+    0 40px 70px -40px rgba(var(--sh-rgb), 0.45);
+  --depth-3: 0 2px 2px rgba(var(--sh-rgb), 0.05), 0 8px 16px rgba(var(--sh-rgb), 0.07), 0 28px 50px -20px rgba(var(--sh-rgb), 0.35),
+    0 70px 110px -50px rgba(var(--sh-rgb), 0.55);
+  /* paper sheets peeking out under a card */
+  --sheet-1: #f7f1e3;
+  --sheet-2: #eee5d1;
+  --glare: rgba(255, 255, 255, 0.55);
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --display: "Fraunces", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
@@ -42,6 +53,10 @@ body[data-theme="night"] {
   --accent: #e07a5f;
   --shadow: 24px 34px 70px -30px rgba(0, 0, 0, 0.7);
   --shadow-sm: 0 12px 30px -20px rgba(0, 0, 0, 0.8);
+  --sh-rgb: 0, 0, 0;
+  --sheet-1: #1c1913;
+  --sheet-2: #17140f;
+  --glare: rgba(255, 236, 200, 0.1);
 }
 
 * {
@@ -80,12 +95,107 @@ body {
 
 /* ============================ HERO ============================ */
 .hero {
+  --px: 0;
+  --py: 0;
+  --sy: 0;
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: clamp(48px, 9vw, 104px) 22px clamp(30px, 5vw, 52px);
-  background: radial-gradient(ellipse 120% 90% at 50% -10%, rgba(203, 169, 95, 0.18), transparent 60%);
+  padding: clamp(56px, 10vw, 120px) 22px clamp(36px, 6vw, 64px);
+  background: radial-gradient(ellipse 120% 90% at 50% -10%, rgba(203, 169, 95, 0.2), transparent 60%);
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  perspective: 1200px;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -6px + var(--sy) * 40px), 0);
+  opacity: calc(1 - var(--sy) * 0.6);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Floating paper slips behind the title: each sits at its own depth and drifts
+   with the pointer (and scroll) at a rate set by that depth. */
+.hero-depth {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.slip {
+  --d: 1;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 170px;
+  padding: 22px 20px 20px;
+  background: linear-gradient(170deg, var(--card), var(--sheet-1));
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  box-shadow: var(--depth-2);
+  transform: translate3d(calc(var(--px) * 26px * var(--d)), calc(var(--py) * 20px * var(--d) - var(--sy) * 60px * var(--d)), 0)
+    rotate(var(--rot, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  opacity: 0.9;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+.slip i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.slip i:nth-child(2n) {
+  width: 82%;
+}
+.slip i:last-child {
+  width: 46%;
+  background: color-mix(in srgb, var(--gold) 40%, transparent);
+}
+.slip-a {
+  --d: 1.3;
+  --rot: -9deg;
+  left: 6%;
+  top: 18%;
+}
+.slip-b {
+  --d: 0.7;
+  --rot: 7deg;
+  left: 14%;
+  bottom: 12%;
+  width: 130px;
+  opacity: 0.6;
+  filter: blur(0.6px);
+  animation-delay: -3s;
+}
+.slip-c {
+  --d: 1.6;
+  --rot: 8deg;
+  right: 6%;
+  top: 22%;
+  width: 190px;
+  animation-delay: -5s;
+}
+.slip-d {
+  --d: 0.6;
+  --rot: -6deg;
+  right: 15%;
+  bottom: 10%;
+  width: 120px;
+  opacity: 0.55;
+  filter: blur(0.8px);
+  animation-delay: -7s;
+}
+@keyframes drift {
+  from {
+    margin-top: -6px;
+  }
+  to {
+    margin-top: 8px;
+  }
 }
 
 .hero-kicker {
@@ -101,11 +211,23 @@ body {
 .hero-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(46px, 10vw, 108px);
+  /* sized so the unbroken title fits a 360px phone */
+  font-size: clamp(34px, 9.6vw, 108px);
   line-height: 0.98;
   letter-spacing: -0.015em;
   margin: 0;
   color: var(--ink);
+  /* letterpress: a light lip below, then a soft cast shadow */
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 2px rgba(var(--sh-rgb), 0.08),
+    0 14px 28px rgba(var(--sh-rgb), 0.14);
+}
+body[data-theme="night"] .hero-title {
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.6),
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(215, 176, 97, 0.12);
 }
 
 .hero-sub {
@@ -124,8 +246,9 @@ body {
   padding: 12px 26px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 60%, transparent);
-  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--depth-2);
 }
 .stat {
   display: flex;
@@ -212,6 +335,8 @@ body {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card);
+  /* inset: the field reads as pressed into the page */
+  box-shadow: inset 0 2px 4px rgba(var(--sh-rgb), 0.07);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 16px;
@@ -222,7 +347,9 @@ body {
 #search:focus {
   outline: none;
   border-color: var(--gold-soft);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
+  box-shadow:
+    inset 0 2px 4px rgba(var(--sh-rgb), 0.07),
+    0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
 }
 #search::placeholder {
   color: var(--ink-faint);
@@ -278,6 +405,9 @@ select {
   cursor: pointer;
   max-width: 220px;
   text-overflow: ellipsis;
+  box-shadow:
+    0 2px 0 var(--line-soft),
+    var(--depth-1);
 }
 select:focus {
   outline: none;
@@ -309,13 +439,33 @@ select:focus {
     border-color 0.2s,
     box-shadow 0.2s;
   white-space: nowrap;
+  /* a solid lip under each button so it reads as a raised key */
+  box-shadow:
+    0 2px 0 var(--line),
+    var(--depth-1);
 }
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    0 4px 0 var(--line),
+    var(--depth-2);
 }
 .btn:active {
-  transform: translateY(0);
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 var(--line),
+    0 1px 2px rgba(var(--sh-rgb), 0.15);
+  transition-duration: 0.05s;
+}
+.btn:focus-visible,
+.chip:focus-visible,
+.theme-toggle:focus-visible,
+.flash-nav:focus-visible,
+.flash-close:focus-visible,
+select:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 .btn-ico {
   font-size: 13px;
@@ -324,11 +474,17 @@ select:focus {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--ink) 60%, #000),
+    var(--depth-1);
 }
 .btn-solid:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--accent) 60%, #000),
+    var(--depth-2);
 }
 .btn-toggle .star {
   color: var(--gold-soft);
@@ -338,6 +494,8 @@ select:focus {
   background: var(--gold);
   border-color: var(--gold);
   color: #fff;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  transform: translateY(1px);
 }
 .btn-toggle.active .star {
   color: #fff;
@@ -371,11 +529,18 @@ select:focus {
 .chip:hover {
   border-color: var(--gold-soft);
   color: var(--ink);
+  background: var(--card);
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 0 var(--line),
+    var(--depth-1);
 }
 .chip.active {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  transform: none;
 }
 .chip.active .chip-count {
   color: color-mix(in srgb, var(--paper) 70%, transparent);
@@ -415,41 +580,76 @@ select:focus {
 
 .masonry {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   align-items: flex-start;
 }
 .mcol {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 26px;
   min-width: 0;
 }
 
+/* Each card is a sheet of paper on a small stack: two offset box-shadow
+   "sheets" peek out below it, under layered soft shadows. On a mouse, script.js
+   feeds --rx/--ry so the sheet tilts toward the pointer, and --gx/--gy so a
+   faint glare follows it. */
 .card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
   position: relative;
-  background: var(--card);
+  background: linear-gradient(175deg, var(--card) 60%, color-mix(in srgb, var(--card) 94%, var(--gold)));
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  padding: 26px 26px 20px 30px;
-  box-shadow: var(--shadow-sm);
+  padding: 28px 28px 22px 32px;
+  box-shadow:
+    0 4px 0 -1px var(--sheet-1),
+    0 4px 0 0 var(--line-soft),
+    0 8px 0 -2px var(--sheet-2),
+    0 8px 0 -1px var(--line-soft),
+    var(--depth-1);
   cursor: pointer;
   overflow: hidden;
+  /* flat at rest: only the hovered/focused card gets a 3D transform (and a GPU
+     layer), so a long scrolled list stays cheap */
+  transform: none;
   transition:
-    transform 0.22s cubic-bezier(0.2, 0.7, 0.3, 1),
-    box-shadow 0.22s,
-    border-color 0.22s;
-  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s;
+  /* backwards, not both: a held final keyframe would override the hover transform */
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
 }
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: perspective(900px) rotateX(14deg) translate3d(0, 22px, 0);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0);
   }
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), var(--glare), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.card.tilting {
+  transition:
+    transform 0.12s linear,
+    box-shadow 0.35s ease,
+    border-color 0.25s;
+}
+.card.tilting::after {
+  opacity: 1;
 }
 .card::before {
   content: "";
@@ -469,22 +669,49 @@ select:focus {
 .card[data-color="3"]::before {
   background: var(--hl-blue);
 }
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+.card:hover,
+.card:focus-visible,
+.card.tilting {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
+}
+.card:hover,
+.card:focus-visible {
+  --lift: -6px;
   border-color: var(--gold-soft);
+  box-shadow:
+    0 5px 0 -1px var(--sheet-1),
+    0 5px 0 0 var(--line-soft),
+    0 10px 0 -2px var(--sheet-2),
+    0 10px 0 -1px var(--line-soft),
+    var(--depth-3);
+}
+.card:active {
+  --lift: -2px;
+  transition-duration: 0.08s;
 }
 
 .card-quote {
+  position: relative;
   font-family: var(--serif);
   font-size: 18.5px;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--ink);
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   white-space: pre-line;
+  text-wrap: pretty;
 }
-.card[data-color="1"] .card-quote mark,
-.card-quote {
+/* a faint hanging quotation mark */
+.card-quote::before {
+  content: "\201C";
+  position: absolute;
+  left: -0.5em;
+  top: -0.32em;
+  font-family: var(--display);
+  font-size: 2.3em;
+  line-height: 1;
+  color: var(--gold-soft);
+  opacity: 0.35;
+  pointer-events: none;
 }
 .card-fav {
   position: absolute;
@@ -537,6 +764,7 @@ mark.hit {
   background: var(--card);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
+  box-shadow: var(--depth-1);
   position: relative;
   overflow: hidden;
   opacity: 0.7;
@@ -628,6 +856,7 @@ mark.hit {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  perspective: 1400px;
 }
 .spotlight[hidden] {
   display: none;
@@ -656,13 +885,23 @@ mark.hit {
   border-radius: 20px;
   padding: 48px 46px 30px;
   margin: 0;
-  box-shadow: var(--shadow);
-  animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  outline: none;
+  /* two sheets fanned out underneath, then the long soft shadow */
+  box-shadow:
+    0 6px 0 -2px var(--sheet-1),
+    0 6px 0 -1px var(--line-soft),
+    0 12px 0 -4px var(--sheet-2),
+    0 12px 0 -3px var(--line-soft),
+    var(--depth-3);
+  transform-origin: 50% 100%;
+  animation: swing 0.55s cubic-bezier(0.2, 0.85, 0.25, 1.05) both;
 }
-@keyframes pop {
+@keyframes swing {
   from {
     opacity: 0;
-    transform: scale(0.94) translateY(12px);
+    transform: rotateX(28deg) translate3d(0, 40px, -60px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -818,36 +1057,91 @@ mark.hit {
   line-height: 1;
   cursor: pointer;
   transition: 0.2s;
+  box-shadow:
+    0 3px 0 var(--line),
+    var(--depth-1);
 }
 .flash-nav:hover {
   background: var(--ink);
   color: var(--paper);
   transform: scale(1.06);
 }
+.flash-nav:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line);
+}
 
+/* The flashcard: a viewport with perspective and the deck (two sheets) behind,
+   a tilt wrapper that leans toward the pointer, and the card itself, which
+   turns 180° on Y for every step (see showFlash in script.js). */
 .flash-card-viewport {
-  perspective: 1800px;
+  position: relative;
+  perspective: 1600px;
   width: min(680px, 92vw);
   height: min(440px, 60vh);
   touch-action: pan-y;
 }
+/* The deck sits outside the 3D context (flat siblings painted first), so the
+   card never clips through it while it turns. */
+.flash-card-viewport::before,
+.flash-card-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: var(--sheet-1);
+  border: 1px solid var(--line);
+  box-shadow: var(--depth-2);
+  transform: translateY(10px) rotate(-1.4deg) scale(0.985);
+}
+.flash-card-viewport::before {
+  background: var(--sheet-2);
+  transform: translateY(20px) rotate(1.3deg) scale(0.97);
+}
 .flash-stage {
   touch-action: pan-y;
 }
-.flash-card {
+.flash-tilt {
+  --tx: 0deg;
+  --ty: 0deg;
   position: relative;
   width: 100%;
   height: 100%;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx)) rotateY(var(--ty));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.flash-card {
+  --flip: 0deg;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
   cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--flip));
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.flash-card.nudge {
+  animation: nudge 0.4s ease;
+}
+@keyframes nudge {
+  30% {
+    transform: rotateY(calc(var(--flip) + 8deg));
+  }
+  65% {
+    transform: rotateY(calc(var(--flip) - 4deg));
+  }
 }
 .flash-face {
   position: absolute;
   inset: 0;
-  background: var(--card);
+  background: linear-gradient(170deg, var(--card) 55%, color-mix(in srgb, var(--card) 92%, var(--gold)));
   border: 1px solid var(--line);
   border-top: 4px solid var(--gold-soft);
   border-radius: 22px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--depth-3);
   padding: 44px 46px;
   display: flex;
   flex-direction: column;
@@ -855,10 +1149,11 @@ mark.hit {
   justify-content: center;
   text-align: center;
   overflow: auto;
-  transition: transform 0.18s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.flash-card:active .flash-face {
-  transform: scale(0.985);
+.flash-back {
+  transform: rotateY(180deg);
 }
 .flash-quote-mark {
   font-family: var(--display);
@@ -875,6 +1170,7 @@ mark.hit {
   color: var(--ink);
   margin: 0;
   white-space: pre-line;
+  text-wrap: pretty;
 }
 .flash-book {
   font-family: var(--display);
@@ -924,9 +1220,37 @@ mark.hit {
 }
 
 /* ========================= RESPONSIVE ========================= */
+@media (max-width: 1020px) {
+  .slip-a,
+  .slip-c {
+    width: 130px;
+  }
+  .slip-a {
+    left: 2%;
+  }
+  .slip-c {
+    right: 2%;
+  }
+  .slip-b,
+  .slip-d {
+    display: none;
+  }
+}
 @media (max-width: 720px) {
   body {
     font-size: 17px;
+  }
+  /* on phones the slips become faint corners so they never sit under the title */
+  .slip-a {
+    left: -60px;
+    top: 10px;
+    opacity: 0.5;
+  }
+  .slip-c {
+    right: -70px;
+    top: auto;
+    bottom: 18px;
+    opacity: 0.5;
   }
   .controls {
     padding: 12px 14px 10px;
@@ -944,11 +1268,13 @@ mark.hit {
     width: 100%;
   }
   .control-selects select {
-    flex: 1;
+    width: 100%;
     max-width: none;
   }
+  /* min-width: 0 lets the book picker shrink below its longest option */
   .select-wrap {
     flex: 1;
+    min-width: 0;
   }
   .chips {
     gap: 7px;
@@ -1006,7 +1332,8 @@ mark.hit {
     backdrop-filter: blur(4px);
     box-shadow: var(--shadow-sm);
   }
-  .flash-nav:hover {
+  .flash-nav:hover,
+  .flash-nav:active {
     transform: translateY(-50%);
   }
   .flash-prev {
@@ -1023,8 +1350,9 @@ mark.hit {
     width: 94vw;
     height: 62vh;
   }
+  /* side padding clears the overlaid prev/next arrows */
   .flash-face {
-    padding: 30px 26px;
+    padding: 30px 46px;
     border-radius: 20px;
   }
   .flash-flip-hint {

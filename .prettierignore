@@ -24,3 +24,6 @@ open-health/sleep-blanket.html
 
 # Liquid inside Markdown: Prettier breaks the loops
 _includes/ai_profile.md
+
+# Generated, minified map layout for /reading-highlights/ (rebuilt by build_map_data.py)
+reading-highlights/map.json
