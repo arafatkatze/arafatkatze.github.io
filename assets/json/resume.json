@@ -45,7 +45,7 @@
     {
       "name": "Shopify",
       "position": "Infrastructure Engineer",
-      "url": "https://shopify.ca",
+      "url": "https://www.shopify.com/ca",
       "startDate": "2021",
       "endDate": "2023",
       "summary": "Restricted Infrastructure and Stacks Team",
@@ -58,7 +58,7 @@
     {
       "name": "Shopify",
       "position": "Backend Engineer",
-      "url": "https://shopify.ca",
+      "url": "https://www.shopify.com/ca",
       "startDate": "2019",
       "endDate": "2021",
       "summary": "Risk Engineering Team",
@@ -70,7 +70,7 @@
     {
       "name": "Simon Fraser University",
       "position": "Researcher",
-      "url": "https://sfu.ca",
+      "url": "https://www.sfu.ca/",
       "startDate": "2017",
       "endDate": "2018",
       "highlights": ["Applied machine-learning techniques to CT scans for body-composition analysis in cancer research"]
@@ -119,10 +119,10 @@
         "AI Engineer World's Fair: Evals Are Broken, Use Them Anyway (2026): <a href=\"https://www.youtube.com/watch?v=QuuIywMG4s8\" target=\"_blank\" rel=\"noopener noreferrer\">watch</a>",
         "AI Engineer (Europe): Don't Build Slop, 4 Levels of AI Agent Maturity (2026): <a href=\"https://www.youtube.com/watch?v=yUmS-F9IX90\" target=\"_blank\" rel=\"noopener noreferrer\">watch</a>",
         "DevOpsDays Recife: Digital nomading in tech (2022): <a href=\"https://devopsdays.org/events/2022-recife/program/arafat-khan/\" target=\"_blank\" rel=\"noopener noreferrer\">talk</a>",
-        "GopherCon India: Algorithm visualizations in Go (2019): <a href=\"https://github.com/Arafatk/DataViz\" target=\"_blank\" rel=\"noopener noreferrer\">project</a>",
+        "GopherCon India: Algorithm visualizations in Go (2019): <a href=\"https://github.com/arafatkatze/DataViz\" target=\"_blank\" rel=\"noopener noreferrer\">project</a>",
         "Google Developers Windsor: TensorFlow Ruby (2019): <a href=\"https://gdg.community.dev/events/details/google-gdg-windsor-presents-the-windsor-essex-devfest-sold-out/\" target=\"_blank\" rel=\"noopener noreferrer\">event</a>",
-        "GoWayFest Belarus: Visualizations in Go (2018): <a href=\"https://github.com/Arafatk/DataViz\" target=\"_blank\" rel=\"noopener noreferrer\">project</a>",
-        "Ruby on Ice, Germany: ML workshop (2018): <a href=\"http://2018.rubyonice.com/speakers/arafat_khan\" target=\"_blank\" rel=\"noopener noreferrer\">talk</a>",
+        "GoWayFest Belarus: Visualizations in Go (2018): <a href=\"https://github.com/arafatkatze/DataViz\" target=\"_blank\" rel=\"noopener noreferrer\">project</a>",
+        "Ruby on Ice, Germany: ML workshop (2018): <a href=\"https://2018.rubyonice.com/speakers/arafat_khan\" target=\"_blank\" rel=\"noopener noreferrer\">talk</a>",
         "EuRuKo Ruby Conf: Introducing TensorFlow Ruby (2017): <a href=\"https://www.rubyevents.org/talks/introducing-tensorflow-ruby-api\" target=\"_blank\" rel=\"noopener noreferrer\">video</a>"
       ]
     }

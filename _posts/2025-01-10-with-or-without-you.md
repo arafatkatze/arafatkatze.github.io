@@ -7,12 +7,6 @@ category: philosophy
 tags: philosophy relationships life
 ---
 
-<div style="display: flex; justify-content: center;">
-  <div style="width: 100%; max-width: 550px;">
-    {% twitter https://x.com/bluewmist/status/2006044097845350754 %}
-  </div>
-</div>
-
 People always find it strange that I'm at the intersection of many different circles. A question I often get, "How do you enter this circle of people who do something completely antithetical to how you've lived so far?" Or more bluntly "How do you end up with people who do this shit?"
 
 My answer to finding the people to do weird shit with is always: **Find the people who do weird shit with or without you.** I personally think this is the greatest recruiting and selection technique for just about anything.
