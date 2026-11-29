@@ -43,8 +43,13 @@ export default {
       return stats(request, env, ctx, url);
     }
 
+    let to = REDIRECTS[url.pathname];
     const trimmed = url.pathname.replace(TRAILING_PUNCTUATION, "");
-    const to = REDIRECTS[url.pathname] || (trimmed !== url.pathname && trimmed.length > 1 ? trimmed + url.search : null);
+    if (!to && trimmed !== url.pathname && trimmed.length > 1) {
+      // Build the target from this site's origin. Collapsing leading slashes
+      // keeps "//evil.example)" from becoming a scheme-relative URL.
+      to = `${url.origin}/${trimmed.replace(/^[/\\]+/, "")}${url.search}`;
+    }
     if (to) {
       const response = Response.redirect(new URL(to, url).toString(), 301);
       ctx.waitUntil(log(request, response, env, url).catch(() => {}));
