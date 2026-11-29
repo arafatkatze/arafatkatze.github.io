@@ -77,11 +77,11 @@ layout: default
       </p>
     {% endif %}
     <p class="post-tags">
-      <a href="{{ year | prepend: '/books/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}</a>
+      <a href="{{ year | prepend: '/books/' | append: '/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}</a>
       {% if tags != '' %}
         &nbsp;&middot;&nbsp;
         {% for tag in page.tags %}
-          <a href="{{ tag | slugify | prepend: '/books/tag/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+          <a href="{{ tag | slugify | prepend: '/books/tag/' | append: '/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
           {% unless forloop.last %}
             &nbsp;
           {% endunless %}
@@ -91,7 +91,9 @@ layout: default
       {% if categories != '' %}
         &nbsp;&middot;&nbsp;
         {% for category in page.categories %}
-          <a href="{{ category | slugify | prepend: '/books/category/' | relative_url }}"> <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
+          <a href="{{ category | slugify | prepend: '/books/category/' | append: '/' | relative_url }}">
+            <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
+          </a>
           {% unless forloop.last %}
             &nbsp;
           {% endunless %}
@@ -106,9 +108,9 @@ layout: default
       <figure class="empty-review">
         {% if page.cover %}
           {% if page.cover contains '://' %}
-          <img class="empty-review-cover" alt="{{ page.title }} cover" src="{{ page.cover }}">
+            <img class="empty-review-cover" alt="{{ page.title }} cover" src="{{ page.cover }}">
           {% else %}
-          <img class="empty-review-cover" alt="{{ page.title }} cover" src="{{ site.baseurl }}/{{ page.cover }}">
+            <img class="empty-review-cover" alt="{{ page.title }} cover" src="{{ site.baseurl }}/{{ page.cover }}">
           {% endif %}
           <figcaption class="empty-review-caption">
             Cover of <em>{{ page.title }}</em>
@@ -133,9 +135,9 @@ layout: default
       <figure>
         {% if page.cover %}
           {% if page.cover contains '://' %}
-          <img alt="{{ page.title }} cover" src="{{ page.cover }}">
+            <img alt="{{ page.title }} cover" src="{{ page.cover }}">
           {% else %}
-          <img alt="{{ page.title }} cover" src="{{ site.baseurl }}/{{ page.cover }}">
+            <img alt="{{ page.title }} cover" src="{{ site.baseurl }}/{{ page.cover }}">
           {% endif %}
           <figcaption>
             Cover of <em>{{ page.title }}</em>
