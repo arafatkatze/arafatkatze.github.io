@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the 2-D embedding map for the reading highlights.
+"""Build the 3-D embedding map for the reading highlights.
 
 Pipeline:
-  highlights.json  ->  text embeddings  ->  UMAP (2-D)  ->  KMeans clusters
+  highlights.json  ->  text embeddings  ->  UMAP (3-D)  ->  KMeans clusters
                     ->  per-cluster theme labels (distinctive TF-IDF terms)
                     ->  compact map.json (+ .gz)
 
@@ -25,6 +25,7 @@ HL = os.path.join(HERE, "..", "reading-quotes", "highlights.json")
 OUT = os.path.join(HERE, "map.json")
 K = int(os.environ.get("MAP_K", "7"))
 EXPAND = float(os.environ.get("MAP_EXPAND", "1.9"))  # push clusters apart
+DIMS = int(os.environ.get("MAP_DIMS", "3"))  # 3 for the orbiting map; 2 for a flat one
 
 # Warm, distinct categorical palette (looks vivid on a dark background).
 PALETTE = [
@@ -84,9 +85,9 @@ def embed(texts):
 
 def layout(emb):
     import umap
-    print("UMAP -> 2D ...", flush=True)
+    print(f"UMAP -> {DIMS}D ...", flush=True)
     reducer = umap.UMAP(n_neighbors=25, min_dist=0.25, metric="cosine",
-                        random_state=42, n_components=2)
+                        random_state=42, n_components=DIMS)
     return reducer.fit_transform(emb).astype(np.float32)
 
 
@@ -105,9 +106,9 @@ def expand_clusters(xy, labels, k, factor):
 
 
 def normalize(xy):
+    """Scale every axis by the same factor so the longest one spans 0..1000."""
     xy = xy - xy.min(0)
-    span = xy.max(0)
-    scale = 1000.0 / max(span[0], span[1])
+    scale = 1000.0 / float(xy.max())
     return (xy * scale).astype(np.float32)
 
 
@@ -190,7 +191,9 @@ def main():
     clusters = []
     for c in range(K):
         idx = np.where(labels == c)[0]
-        cx, cy = xy[idx].mean(0) if len(idx) else (0, 0)
+        cen = xy[idx].mean(0) if len(idx) else np.zeros(DIMS)
+        cx, cy = cen[0], cen[1]
+        extra = {"cz": round(float(cen[2]), 1)} if DIMS >= 3 else {}
         clusters.append({
             "id": c,
             "label": names[c]["label"],
@@ -200,6 +203,7 @@ def main():
             "cx": round(float(cx), 1),
             "cy": round(float(cy), 1),
             "count": int(len(idx)),
+            **extra,
         })
 
     out = {
@@ -212,6 +216,8 @@ def main():
         "y": [round(float(v), 1) for v in xy[:, 1]],
         "c": [int(v) for v in labels],
     }
+    if DIMS >= 3:
+        out["z"] = [round(float(v), 1) for v in xy[:, 2]]
     payload = json.dumps(out, separators=(",", ":"))
     open(OUT, "w").write(payload)
     with gzip.open(OUT + ".gz", "wb", compresslevel=9) as f:
