@@ -23,7 +23,17 @@ const REDIRECTS = {
     "https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860188/site/nemotron-inference/intelligence-speed-solar-best-run.png",
   "/nemotron-inference/assets/cline32-poster.jpg":
     "https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860187/site/nemotron-inference/cline32-poster.jpg",
+  // The ski project pages became a single post.
+  "/projects/skibum/": "/philosophy/2026/06/19/skiing",
+  "/projects/skibum": "/philosophy/2026/06/19/skiing",
+  "/projects/Skiing/": "/philosophy/2026/06/19/skiing",
+  "/projects/Skiing": "/philosophy/2026/06/19/skiing",
+  "/reading-highlights/null": "/reading-highlights/",
 };
+
+// Crawlers that read llms.txt and the .md copies sometimes keep the
+// punctuation after a link ("/ai.md):", "/ai.md."). No page ends that way.
+const TRAILING_PUNCTUATION = /[).,:;!'"\]]+$/;
 
 export default {
   async fetch(request, env, ctx) {
@@ -33,7 +43,8 @@ export default {
       return stats(request, env, ctx, url);
     }
 
-    const to = REDIRECTS[url.pathname];
+    const trimmed = url.pathname.replace(TRAILING_PUNCTUATION, "");
+    const to = REDIRECTS[url.pathname] || (trimmed !== url.pathname && trimmed.length > 1 ? trimmed + url.search : null);
     if (to) {
       const response = Response.redirect(new URL(to, url).toString(), 301);
       ctx.waitUntil(log(request, response, env, url).catch(() => {}));
