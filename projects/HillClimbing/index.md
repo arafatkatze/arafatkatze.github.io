@@ -17,7 +17,7 @@ This guide outlines the process of hill climbing that we used to benchmark model
 
 Hill climbing is an iterative improvement process for AI agents/models. You run an AI coding agent on a standardized set of coding tasks, measure the score, change one thing (a prompt tweak, a bug fix, a config flag), run again, and keep the change if the score goes up. Revert if it goes down. Repeat.
 
-Most coding agent evaluations are either single-turn or too saturated. However, [Terminal Bench](https://www.tbench.ai/) has created problems and verifiers that test the entire agentic flow, allowing you to test the full range of tasks your coding agent could do and grade the entire set of steps it performs. There's a ton that's been written about building high quality evals for AI agents and Anthropic's [Demystifying evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) blog dives into how to design and run high-quality evals.
+Most coding agent evaluations are either single-turn or too saturated. However, [Terminal Bench](https://www.tbench.ai/) has created problems and verifiers that test the entire agentic flow, allowing you to test the full range of tasks your coding agent could do and grade the entire set of steps it performs. There's a ton that's been written about building high quality evals for AI agents and Anthropic's [Demystifying evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) blog dives into how to design and run high-quality evals.
 
 ![Comparison: Single-Turn vs Agent Evaluations](https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860189/site/hill-climbing/figure-1.png)
 
@@ -199,7 +199,7 @@ We're still climbing and exploring hill climbing and are automating runs on ever
 
 ### Related Links
 
-- [Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - [SkyRL Harbor — NovaSky](https://novasky-ai.notion.site/skyrl-harbor)
 - [Prime Intellect Lab](https://www.primeintellect.ai/blog/lab)
 

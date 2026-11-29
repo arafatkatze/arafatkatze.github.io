@@ -140,9 +140,9 @@ More about the author: https://arafatkatze.com/ai.md
 - Author: Ara Khan (Arafat Khan, @arafatkatze)
 - Type: Project
 - Category: work
-- Canonical page: https://arafatkatze.github.io/inference-math/
+- Canonical page: https://arafatkatze.com/inference-math/
 
-This is an interactive page; open it in a browser: https://arafatkatze.github.io/inference-math/
+This is an interactive page; open it in a browser: https://arafatkatze.com/inference-math/
 
 ---
 More about the author: https://arafatkatze.com/ai.md
@@ -238,7 +238,7 @@ I have read dozens of eval blogs and learned that they are mostly about self-con
 
 ## How do we run evals?
 
-We use [Harbor](https://github.com/laude-institute/harbor). It is a widely adopted agent-evaluation framework built by the creators of [Terminal-Bench](https://www.tbench.ai/). It abstracts away sandbox management, the agent loop, and rollout monitoring to run evals.
+We use [Harbor](https://github.com/harbor-framework/harbor). It is a widely adopted agent-evaluation framework built by the creators of [Terminal-Bench](https://www.tbench.ai/). It abstracts away sandbox management, the agent loop, and rollout monitoring to run evals.
 
 Harbor lets you run tons of parallelized evals using Modal on the same 89-problem coding dataset, [Terminal Bench](https://www.tbench.ai/), so you can do long eval runs across different coding agent harnesses and quickly figure out aggregate eval run metrics like input tokens, cached tokens, output tokens, net price, tool calls used, etc.
 
@@ -436,10 +436,10 @@ Over the years I've spoken at conferences across Europe and North America on mac
 - **ODSC AI West (2026):** Recursive self-improvement for coding agents: the agent that fixed its own harness, [talk](https://odsc.ai/speakers-portfolio/recursive-self-improvement-for-coding-agents-the-agent-that-fixed-its-own-harness/)
 - **AI Dev 26 x SF, DeepLearning.AI (2026):** Evals are broken, use them anyway, [video](https://www.youtube.com/watch?v=fAfuQN0WwFE)
 - **DevOpsDays Recife (2022):** Digital nomading in tech, [talk](https://devopsdays.org/events/2022-recife/program/arafat-khan/)
-- **GopherCon India (2019):** Algorithm visualizations in Go, [project](https://github.com/Arafatk/DataViz)
+- **GopherCon India (2019):** Algorithm visualizations in Go, [project](https://github.com/arafatkatze/DataViz)
 - **Google Developers Windsor (2019):** TensorFlow Ruby, [event](https://gdg.community.dev/events/details/google-gdg-windsor-presents-the-windsor-essex-devfest-sold-out/)
-- **GoWayFest Belarus (2018):** Visualizations in Go, [project](https://github.com/Arafatk/DataViz)
-- **Ruby on Ice, Germany (2018):** TensorFlow for Rubyists ML workshop, [talk](http://2018.rubyonice.com/speakers/arafat_khan)
+- **GoWayFest Belarus (2018):** Visualizations in Go, [project](https://github.com/arafatkatze/DataViz)
+- **Ruby on Ice, Germany (2018):** TensorFlow for Rubyists ML workshop, [talk](https://2018.rubyonice.com/speakers/arafat_khan)
 
 If you'd like me to speak at your event, reach out on X ([@arafatkatze](https://x.com/arafatkatze)).
 
@@ -551,7 +551,7 @@ This guide outlines the process of hill climbing that we used to benchmark model
 
 Hill climbing is an iterative improvement process for AI agents/models. You run an AI coding agent on a standardized set of coding tasks, measure the score, change one thing (a prompt tweak, a bug fix, a config flag), run again, and keep the change if the score goes up. Revert if it goes down. Repeat.
 
-Most coding agent evaluations are either single-turn or too saturated. However, [Terminal Bench](https://www.tbench.ai/) has created problems and verifiers that test the entire agentic flow, allowing you to test the full range of tasks your coding agent could do and grade the entire set of steps it performs. There's a ton that's been written about building high quality evals for AI agents and Anthropic's [Demystifying evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) blog dives into how to design and run high-quality evals.
+Most coding agent evaluations are either single-turn or too saturated. However, [Terminal Bench](https://www.tbench.ai/) has created problems and verifiers that test the entire agentic flow, allowing you to test the full range of tasks your coding agent could do and grade the entire set of steps it performs. There's a ton that's been written about building high quality evals for AI agents and Anthropic's [Demystifying evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) blog dives into how to design and run high-quality evals.
 
 ![Comparison: Single-Turn vs Agent Evaluations](https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860189/site/hill-climbing/figure-1.png)
 
@@ -733,7 +733,7 @@ We're still climbing and exploring hill climbing and are automating runs on ever
 
 ### Related Links
 
-- [Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - [SkyRL Harbor — NovaSky](https://novasky-ai.notion.site/skyrl-harbor)
 - [Prime Intellect Lab](https://www.primeintellect.ai/blog/lab)
 
@@ -1236,7 +1236,7 @@ More about the author: https://arafatkatze.com/ai.md
 - Category: philosophy
 - Canonical page: https://arafatkatze.com/philosophy/2026/01/05/travelling.html
 
-I originally wanted to write [30 lessons for 30 countries](https://arafatkatze.github.io/travel/), but that felt like a stupid flex. Why does it have to be 30? These are just the handful of things I think might actually help people travel better.
+I originally wanted to write [30 lessons for 30 countries](https://arafatkatze.com/travel/), but that felt like a stupid flex. Why does it have to be 30? These are just the handful of things I think might actually help people travel better.
 
 ---
 
@@ -1403,7 +1403,7 @@ A few magical things that happened:
 
 - Mrs X met Mr H(another guy we know) matched with each other. I knew both of them and they know each other. The sheer surprise of this boggles my brain. We live in a small world.
 - A guy got there late, so he couldn't pick his card in time. Later, when I showed him matches with the card of his name, one match was actually his friend and she was hanging out with him the whole time.
-- The whole system ran on algorithms and weighted matching—a blend of hard filters, compatibility scores, and a bit of LLM magic to parse personalities. If you're curious about how we actually built the matching system (or want to geek out on the math), I wrote a technical deep-dive [here](https://arafatkatze.github.io/projects/mathmaking/).
+- The whole system ran on algorithms and weighted matching—a blend of hard filters, compatibility scores, and a bit of LLM magic to parse personalities. If you're curious about how we actually built the matching system (or want to geek out on the math), I wrote a technical deep-dive [here](https://arafatkatze.com/projects/mathmaking/).
 
 I really hope that everyone had a good time.
 Overall the intent of this event was to get the room "popping" just get people to talk to each feel their "vibes" and then people get each other's numbers and hopefully they talk and feel some spark.
@@ -1489,9 +1489,6 @@ More about the author: https://arafatkatze.com/ai.md
 - Category: philosophy
 - Canonical page: https://arafatkatze.com/philosophy/2025/01/10/with-or-without-you.html
 
-[Post on X](https://x.com/bluewmist/status/2006044097845350754)
-  
-
 People always find it strange that I'm at the intersection of many different circles. A question I often get, "How do you enter this circle of people who do something completely antithetical to how you've lived so far?" Or more bluntly "How do you end up with people who do this shit?"
 
 My answer to finding the people to do weird shit with is always: **Find the people who do weird shit with or without you.** I personally think this is the greatest recruiting and selection technique for just about anything.
@@ -1574,7 +1571,7 @@ So here I am, 29 years old, choosing between two things that will only happen on
 
 The AGI pulled me harder. It pulled me so fucking hard I couldn't think of doing anything else.
 
-Which brings me to the absurd part: I'm actively working to make my own career obsolete. I am working at [cline.bot](http://cline.bot) and this AI coding agent I'm building? If it works and it will the world of software as we know it will cease to exist. Or become so different it'll never feel the same again.
+Which brings me to the absurd part: I'm actively working to make my own career obsolete. I am working at [cline.bot](https://cline.bot) and this AI coding agent I'm building? If it works and it will the world of software as we know it will cease to exist. Or become so different it'll never feel the same again.
 
 I am ending my biking trip to end my career. And it seems like every line of code I write is a eulogy. Every feature I ship brings us closer to not needing me anymore. It's a personal crusade to basically make myself irrelevant.
 

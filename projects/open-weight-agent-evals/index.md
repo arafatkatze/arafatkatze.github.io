@@ -35,7 +35,7 @@ I have read dozens of eval blogs and learned that they are mostly about self-con
 
 ## How do we run evals?
 
-We use [Harbor](https://github.com/laude-institute/harbor). It is a widely adopted agent-evaluation framework built by the creators of [Terminal-Bench](https://www.tbench.ai/). It abstracts away sandbox management, the agent loop, and rollout monitoring to run evals.
+We use [Harbor](https://github.com/harbor-framework/harbor). It is a widely adopted agent-evaluation framework built by the creators of [Terminal-Bench](https://www.tbench.ai/). It abstracts away sandbox management, the agent loop, and rollout monitoring to run evals.
 
 Harbor lets you run tons of parallelized evals using Modal on the same 89-problem coding dataset, [Terminal Bench](https://www.tbench.ai/), so you can do long eval runs across different coding agent harnesses and quickly figure out aggregate eval run metrics like input tokens, cached tokens, output tokens, net price, tool calls used, etc.
 

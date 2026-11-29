@@ -5,9 +5,9 @@
 - Author: Ara Khan (Arafat Khan, @arafatkatze)
 - Type: Project
 - Category: work
-- Canonical page: https://arafatkatze.github.io/inference-math/
+- Canonical page: https://arafatkatze.com/inference-math/
 
-This is an interactive page; open it in a browser: https://arafatkatze.github.io/inference-math/
+This is an interactive page; open it in a browser: https://arafatkatze.com/inference-math/
 
 ---
 More about the author: https://arafatkatze.com/ai.md
