@@ -3,7 +3,7 @@ layout: page
 title: DeepSeek wins IMO Gold on 12 cents
 description: DeepSeek V4 Flash scored 30/42 on IMO 2026 in Cline, clearing the gold cutoff for $0.12 — about 140 times cheaper than Claude Fable 5.
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1788041687/site/deepseek-imo-gold/hero.png
-importance: 1
+importance: 6
 category: work
 permalink: /projects/deepseek-wins-imo-gold-on-12-cents/
 ---

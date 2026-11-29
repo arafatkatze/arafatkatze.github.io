@@ -3,7 +3,7 @@ layout: page
 title: Recursive Self Improvement for Coding Agents
 description: How one prompt turned a 17-hour autonomous hill climb into an 88.8% state-of-the-art Terminal-Bench 2.1 score.
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1786167515/site/recursive-self-improvement/hero.png
-importance: 1
+importance: 8
 category: work
 ---
 

@@ -3,7 +3,7 @@ layout: page
 title: A Practical Guide to Hill Climbing
 description: Iterative improvement for AI coding agents
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860189/site/hill-climbing/hero.png
-importance: 2
+importance: 9
 category: work
 ---
 

@@ -3,7 +3,7 @@ layout: page
 title: Ruby TensorFlow
 description: Porting TensorFlow to Ruby with the tensorflow.rb gem — the Ruby API, how Google Protobuf drives the graph internals, and Inception-v3 image recognition in Ruby.
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860186/site/tensorflow/tensorflow-ruby-cover.jpg
-importance: 2
+importance: 10
 category: work
 ---
 
