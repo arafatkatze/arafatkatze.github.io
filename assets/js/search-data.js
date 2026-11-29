@@ -335,11 +335,6 @@ ninja.data = [{
           description: "Nearly doubling Nemotron throughput on one GB300, with interactive explainers for speculative decoding, scheduling, and self-tuning inference.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/nemotronInference/";
-            },},{id: "projects-stories-from-my-night-sky",
-          title: 'Stories from my night sky',
-          description: "a small constellation of the people who shaped me — hover any star, read their story.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/nightsky/";
             },},{id: "projects-open-sourcing-my-health",
           title: 'Open-sourcing my health',
           description: "Eight years of my own health data, from genome to blood tests to sleep, drawn as three interactive pages, with a short film and the data behind each one.",

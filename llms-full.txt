@@ -2,6 +2,176 @@
 
 Source: https://arafatkatze.com. Profile: https://arafatkatze.com/ai.md. Index: https://arafatkatze.com/llms.txt
 
+# The Math of LLM Inference
+
+> How to save millions by self-hosting LLMs — the math of inference and the real dollars, grounded in production traffic.
+
+- Author: Ara Khan (Arafat Khan, @arafatkatze)
+- Type: Project
+- Category: work
+- Canonical page: https://arafatkatze.com/inference-math/
+
+This is an interactive page; open it in a browser: https://arafatkatze.com/inference-math/
+
+---
+More about the author: https://arafatkatze.com/ai.md
+
+
+# Public Speaking
+
+> Talks and conference videos on AI agents, evals, and machine learning
+
+- Author: Ara Khan (Arafat Khan, @arafatkatze)
+- Type: Project
+- Category: work
+- Canonical page: https://arafatkatze.com/projects/publicSpeaking/
+
+I love getting on stage to share lessons from building production AI systems and open-source machine learning tools. These are my talks over the years, from AI agents and evals to bringing machine learning to the Ruby and Go communities.
+
+## AI Engineer: Pick Problems That Survive When AI Solves Coding (2026)
+
+My most recent talk asks what to work on once frontier labs solve coding. I trace how coding agents got here and where recursive self-improvement takes them next, connecting the feedback loops across evals, agent harnesses, inference and training, and separate measured progress from hype so you can find the real bottlenecks and pick problems that will last.
+
+    [Video: Pick Problems That Survive When AI Solves Coding - Ara Khan, Cline](https://www.youtube.com/watch?v=iK9gmxXyBR0)
+
+## AI Engineer World's Fair: Evals Are Broken, Use Them Anyway (2026)
+
+This talk argues that benchmark numbers deserve skepticism, and so does judging models on "vibes" alone. I walk through a three-zone failure-analysis framework for pulling concrete improvements out of broken benchmarks. Cline climbed from 43% to 57% on Terminal Bench through harness fixes and prompt engineering, all while keeping the same model.
+
+    [Video: Evals Are Broken, Use Them Anyway - Ara Khan, Cline](https://www.youtube.com/watch?v=QuuIywMG4s8)
+
+## AI Engineer (Europe): Don't Build Slop, 4 Levels of AI Agent Maturity (2026)
+
+A talk on why most teams over-engineer their agents. I lay out four levels of agent maturity and five rules for writing your own agent code, argue that the best agents are simple state machines with pruned prompts, and make the case for Kanban boards as the right UX for managing many parallel, inference-bound agents.
+
+    [Video: Don't Build Slop (4 Levels of AI Agent Maturity) - Ara Khan, Cline](https://www.youtube.com/watch?v=yUmS-F9IX90)
+
+## EuRuKo Ruby Conf: Introducing Tensorflow Ruby API (2017)
+
+At Europe's largest Ruby conference in Budapest, I introduced [tensorflow.rb](https://github.com/somaticio/tensorflow.rb), the Ruby API for TensorFlow that I built with support from Somatic.io and the SciRuby foundation. The talk covers the core TensorFlow classes, image recognition with Inception v3, and visualization with TensorBoard, all from Ruby.
+
+- Watch on [RubyEvents](https://www.rubyevents.org/talks/introducing-tensorflow-ruby-api)
+
+## More Talks & Workshops
+
+Over the years I've spoken at conferences across Europe and North America on machine learning, algorithm visualization, and life as a digital nomad in tech:
+
+- **ODSC AI West (2026):** Recursive self-improvement for coding agents: the agent that fixed its own harness, [talk](https://odsc.ai/speakers-portfolio/recursive-self-improvement-for-coding-agents-the-agent-that-fixed-its-own-harness/)
+- **AI Dev 26 x SF, DeepLearning.AI (2026):** Evals are broken, use them anyway, [video](https://www.youtube.com/watch?v=fAfuQN0WwFE)
+- **DevOpsDays Recife (2022):** Digital nomading in tech, [talk](https://devopsdays.org/events/2022-recife/program/arafat-khan/)
+- **GopherCon India (2019):** Algorithm visualizations in Go, [project](https://github.com/arafatkatze/DataViz)
+- **Google Developers Windsor (2019):** TensorFlow Ruby, [event](https://gdg.community.dev/events/details/google-gdg-windsor-presents-the-windsor-essex-devfest-sold-out/)
+- **GoWayFest Belarus (2018):** Visualizations in Go, [project](https://github.com/arafatkatze/DataViz)
+- **Ruby on Ice, Germany (2018):** TensorFlow for Rubyists ML workshop, [talk](https://2018.rubyonice.com/speakers/arafat_khan)
+
+If you'd like me to speak at your event, reach out on X ([@arafatkatze](https://x.com/arafatkatze)).
+
+---
+More about the author: https://arafatkatze.com/ai.md
+
+
+# Agentic AI writings
+
+- Author: Ara Khan (Arafat Khan, @arafatkatze)
+- Type: Project
+- Category: work
+- Canonical page: https://arafatkatze.com/projects/AgenticAi/
+
+I love getting to share counterintuitive ideas about building agentic AI with other people, and I mostly stick to Twitter when I write about it. Here's a small collection of my writings, but you can find a lot more if you [follow me on Twitter](https://x.com/arafatkatze).
+
+### Traps in building agents
+
+This thread is about some seductive ideas that sound very smart but are actually a massive waste of time when building agentic AI. You can read through a large discussion that happened on Twitter about this.
+
+[Post on X](https://x.com/arafatkatze/status/1957850152909119955)
+
+## Agentic search
+
+Agentic search is a very difficult unsolved problem and has historically had all different kinds of strategies. The most common ones are grep and vector search, but each has its pitfalls. It's still unclear to me what the actual answers are here.
+
+[Post on X](https://x.com/arafatkatze/status/1988524692832235899)
+
+## Self hosting inference mini book
+
+A mini book on self-hosting inference, covering the practical details of running your own inference stack.
+
+[Post on X](https://x.com/arafatkatze/status/2084668541270397223)
+
+## Recursive self improvement
+
+A striking example of recursive self improvement in action: an agent improving its own harness to boost its performance and cut its run cost.
+
+[Post on X](https://x.com/cline/status/2082544250148057240)
+
+## Open source model labs
+
+This post is about how open source model labs like MiniMax are actually doing extraordinary work with smaller models, which are just as good as the larger ones.
+
+[Post on X](https://x.com/arafatkatze/status/2003367582896914686)
+
+## Doing things and telling people
+
+Many of us are just lurking through the internet and not sharing, thinking our ideas are not worth sharing, and this post explains why sharing ideas is critical not just for yourself but for the world.
+
+[Post on X](https://x.com/arafatkatze/status/2003526045069386145)
+
+---
+More about the author: https://arafatkatze.com/ai.md
+
+
+# LLM Visualization
+
+> A GPT drawn at full resolution — all 85,728 parameters, every activation, and a guided walkthrough from tokens to output probabilities. Runs the model live in your browser.
+
+- Author: Ara Khan (Arafat Khan, @arafatkatze)
+- Type: Project
+- Category: work
+- Canonical page: https://arafatkatze.com/llm-viz/
+
+An interactive 3D visualization of a GPT language model, in the spirit of
+[Brendan Bycroft's llm-viz](https://bbycroft.net/llm) but rebuilt from scratch:
+original renderer, layout, walkthrough and weights.
+
+The model on screen is real. It is an 85,728-parameter GPT — 3 transformer
+blocks, 3 attention heads, 48 channels, an 11-token context — trained here on
+the six-letter sorting task from Karpathy's minGPT demo, and it gets all 729
+possible inputs right. The forward pass runs in JavaScript in the page, so
+every square you can see is one of its actual numbers rather than a stand-in.
+
+**What is on screen.** The model is a tower you descend. Horizontal slabs are
+activations, one row per token and one column per channel; the vertical walls
+between them are the weight matrices, so a matmul reads as "the row above times
+the column of the wall lands in the cell below". Aggregates like layer-norm
+means and softmax denominators are the thin columns beside their slab, and the
+green beams running down the left are the residual stream skipping past each
+block.
+
+**What you can do.**
+
+- Follow the guided walkthrough: embedding, layer norm, self attention,
+  projection, MLP, the transformer block, softmax, output.
+- Hover any cell to read its value together with the exact cells that produced
+  it — hovering an output of a matmul lights up the input row and the weight
+  column that were multiplied together.
+- Change the six input letters and watch the whole tower recompute.
+- Switch to GPT-2 small, GPT-2 XL or GPT-3 to see the identical structure at
+  124 million, 1.6 billion and 175 billion parameters, or put all four side by
+  side at true relative scale.
+
+**How it is built.** No 3D library. A single instanced draw call renders every
+tensor as a cube whose fragment shader converts face-local position into a cell
+index, looks the number up in a float texture and colours it, dropping the grid
+once cells fall below a couple of pixels — which is what lets GPT-3's 175
+billion parameters be laid out without the browser giving up. Connections are
+screen-space-thickened lines, labels are projected DOM, and a bright-pass and
+separable blur give the glow.
+
+Open the live demo: [/llm-viz/](/llm-viz/)
+
+---
+More about the author: https://arafatkatze.com/ai.md
+
+
 # 11,840 TPS on a single GPU
 
 > Nearly doubling Nemotron throughput on one GB300, with interactive explainers for speculative decoding, scheduling, and self-tuning inference.
@@ -12,21 +182,6 @@ Source: https://arafatkatze.com. Profile: https://arafatkatze.com/ai.md. Index: 
 - Canonical page: https://arafatkatze.com/nemotron-inference/
 
 This is an interactive page; open it in a browser: https://arafatkatze.com/nemotron-inference/
-
----
-More about the author: https://arafatkatze.com/ai.md
-
-
-# Computer Use Field Notes
-
-> Eval runs to improve computer-use UX — OSWorld experiments on smaller screenshots, running task notes, and batched GUI actions, with every trace public.
-
-- Author: Ara Khan (Arafat Khan, @arafatkatze)
-- Type: Project
-- Category: work
-- Canonical page: https://arafatkatze.com/computer-use-field-notes/
-
-This is an interactive page; open it in a browser: https://arafatkatze.com/computer-use-field-notes/
 
 ---
 More about the author: https://arafatkatze.com/ai.md
@@ -128,74 +283,6 @@ We are calling it now that IMO 2027 problems will get solved by local LLMs runni
 - [IMO 2026 Lean Solutions](https://github.com/AxiomMath/IMO2026)
 
 You can read the original blog post at [cline.bot/blog/deepseek-wins-imo-gold-on-12-cents](https://cline.bot/blog/deepseek-wins-imo-gold-on-12-cents).
-
----
-More about the author: https://arafatkatze.com/ai.md
-
-
-# The Math of LLM Inference
-
-> How to save millions by self-hosting LLMs — the math of inference and the real dollars, grounded in production traffic.
-
-- Author: Ara Khan (Arafat Khan, @arafatkatze)
-- Type: Project
-- Category: work
-- Canonical page: https://arafatkatze.com/inference-math/
-
-This is an interactive page; open it in a browser: https://arafatkatze.com/inference-math/
-
----
-More about the author: https://arafatkatze.com/ai.md
-
-
-# LLM Visualization
-
-> A GPT drawn at full resolution — all 85,728 parameters, every activation, and a guided walkthrough from tokens to output probabilities. Runs the model live in your browser.
-
-- Author: Ara Khan (Arafat Khan, @arafatkatze)
-- Type: Project
-- Category: work
-- Canonical page: https://arafatkatze.com/llm-viz/
-
-An interactive 3D visualization of a GPT language model, in the spirit of
-[Brendan Bycroft's llm-viz](https://bbycroft.net/llm) but rebuilt from scratch:
-original renderer, layout, walkthrough and weights.
-
-The model on screen is real. It is an 85,728-parameter GPT — 3 transformer
-blocks, 3 attention heads, 48 channels, an 11-token context — trained here on
-the six-letter sorting task from Karpathy's minGPT demo, and it gets all 729
-possible inputs right. The forward pass runs in JavaScript in the page, so
-every square you can see is one of its actual numbers rather than a stand-in.
-
-**What is on screen.** The model is a tower you descend. Horizontal slabs are
-activations, one row per token and one column per channel; the vertical walls
-between them are the weight matrices, so a matmul reads as "the row above times
-the column of the wall lands in the cell below". Aggregates like layer-norm
-means and softmax denominators are the thin columns beside their slab, and the
-green beams running down the left are the residual stream skipping past each
-block.
-
-**What you can do.**
-
-- Follow the guided walkthrough: embedding, layer norm, self attention,
-  projection, MLP, the transformer block, softmax, output.
-- Hover any cell to read its value together with the exact cells that produced
-  it — hovering an output of a matmul lights up the input row and the weight
-  column that were multiplied together.
-- Change the six input letters and watch the whole tower recompute.
-- Switch to GPT-2 small, GPT-2 XL or GPT-3 to see the identical structure at
-  124 million, 1.6 billion and 175 billion parameters, or put all four side by
-  side at true relative scale.
-
-**How it is built.** No 3D library. A single instanced draw call renders every
-tensor as a cube whose fragment shader converts face-local position into a cell
-index, looks the number up in a float texture and colours it, dropping the grid
-once cells fall below a couple of pixels — which is what lets GPT-3's 175
-billion parameters be laid out without the browser giving up. Connections are
-screen-space-thickened lines, labels are projected DOM, and a bright-pass and
-separable blur give the glow.
-
-Open the live demo: [/llm-viz/](/llm-viz/)
 
 ---
 More about the author: https://arafatkatze.com/ai.md
@@ -389,59 +476,6 @@ There's no better applied AI exercise than working through evals. It will help y
 Evals are ultimately a trial-and-error mechanism. Unless you try, iterate, and make plenty of mistakes, you'll never really learn how to do it well. As promised, I am attaching [dozens of eval run traces](https://app.notion.com/p/1c5bce3254df803cb959c1967e17113b) so that you can see how Cline’s runs on different models, you are welcome to run agents on these runs to see the failure modes and learn from that.
 
 Evals are hard and these heuristics are a great place to start. If you do it enough, you might even be able to write [recursive self-improving prompts](https://cline.bot/blog/recursive-self-improvement-for-coding-agents) to automate yourself out of the eval improvement loop altogether.
-
----
-More about the author: https://arafatkatze.com/ai.md
-
-
-# Public Speaking
-
-> Talks and conference videos on AI agents, evals, and machine learning
-
-- Author: Ara Khan (Arafat Khan, @arafatkatze)
-- Type: Project
-- Category: work
-- Canonical page: https://arafatkatze.com/projects/publicSpeaking/
-
-I love getting on stage to share lessons from building production AI systems and open-source machine learning tools. These are my talks over the years, from AI agents and evals to bringing machine learning to the Ruby and Go communities.
-
-## AI Engineer: Pick Problems That Survive When AI Solves Coding (2026)
-
-My most recent talk asks what to work on once frontier labs solve coding. I trace how coding agents got here and where recursive self-improvement takes them next, connecting the feedback loops across evals, agent harnesses, inference and training, and separate measured progress from hype so you can find the real bottlenecks and pick problems that will last.
-
-    [Video: Pick Problems That Survive When AI Solves Coding - Ara Khan, Cline](https://www.youtube.com/watch?v=iK9gmxXyBR0)
-
-## AI Engineer World's Fair: Evals Are Broken, Use Them Anyway (2026)
-
-This talk argues that benchmark numbers deserve skepticism, and so does judging models on "vibes" alone. I walk through a three-zone failure-analysis framework for pulling concrete improvements out of broken benchmarks. Cline climbed from 43% to 57% on Terminal Bench through harness fixes and prompt engineering, all while keeping the same model.
-
-    [Video: Evals Are Broken, Use Them Anyway - Ara Khan, Cline](https://www.youtube.com/watch?v=QuuIywMG4s8)
-
-## AI Engineer (Europe): Don't Build Slop, 4 Levels of AI Agent Maturity (2026)
-
-A talk on why most teams over-engineer their agents. I lay out four levels of agent maturity and five rules for writing your own agent code, argue that the best agents are simple state machines with pruned prompts, and make the case for Kanban boards as the right UX for managing many parallel, inference-bound agents.
-
-    [Video: Don't Build Slop (4 Levels of AI Agent Maturity) - Ara Khan, Cline](https://www.youtube.com/watch?v=yUmS-F9IX90)
-
-## EuRuKo Ruby Conf: Introducing Tensorflow Ruby API (2017)
-
-At Europe's largest Ruby conference in Budapest, I introduced [tensorflow.rb](https://github.com/somaticio/tensorflow.rb), the Ruby API for TensorFlow that I built with support from Somatic.io and the SciRuby foundation. The talk covers the core TensorFlow classes, image recognition with Inception v3, and visualization with TensorBoard, all from Ruby.
-
-- Watch on [RubyEvents](https://www.rubyevents.org/talks/introducing-tensorflow-ruby-api)
-
-## More Talks & Workshops
-
-Over the years I've spoken at conferences across Europe and North America on machine learning, algorithm visualization, and life as a digital nomad in tech:
-
-- **ODSC AI West (2026):** Recursive self-improvement for coding agents: the agent that fixed its own harness, [talk](https://odsc.ai/speakers-portfolio/recursive-self-improvement-for-coding-agents-the-agent-that-fixed-its-own-harness/)
-- **AI Dev 26 x SF, DeepLearning.AI (2026):** Evals are broken, use them anyway, [video](https://www.youtube.com/watch?v=fAfuQN0WwFE)
-- **DevOpsDays Recife (2022):** Digital nomading in tech, [talk](https://devopsdays.org/events/2022-recife/program/arafat-khan/)
-- **GopherCon India (2019):** Algorithm visualizations in Go, [project](https://github.com/arafatkatze/DataViz)
-- **Google Developers Windsor (2019):** TensorFlow Ruby, [event](https://gdg.community.dev/events/details/google-gdg-windsor-presents-the-windsor-essex-devfest-sold-out/)
-- **GoWayFest Belarus (2018):** Visualizations in Go, [project](https://github.com/arafatkatze/DataViz)
-- **Ruby on Ice, Germany (2018):** TensorFlow for Rubyists ML workshop, [talk](https://2018.rubyonice.com/speakers/arafat_khan)
-
-If you'd like me to speak at your event, reach out on X ([@arafatkatze](https://x.com/arafatkatze)).
 
 ---
 More about the author: https://arafatkatze.com/ai.md
@@ -933,50 +967,16 @@ Special thanks to Jason Toy (Founder, Somatic), Soon Hin Khor (PhD, Univ. of Tok
 More about the author: https://arafatkatze.com/ai.md
 
 
-# Agentic AI writings
+# Computer Use Field Notes
+
+> Eval runs to improve computer-use UX — OSWorld experiments on smaller screenshots, running task notes, and batched GUI actions, with every trace public.
 
 - Author: Ara Khan (Arafat Khan, @arafatkatze)
 - Type: Project
 - Category: work
-- Canonical page: https://arafatkatze.com/projects/AgenticAi/
+- Canonical page: https://arafatkatze.com/computer-use-field-notes/
 
-I love getting to share counterintuitive ideas about building agentic AI with other people, and I mostly stick to Twitter when I write about it. Here's a small collection of my writings, but you can find a lot more if you [follow me on Twitter](https://x.com/arafatkatze).
-
-### Traps in building agents
-
-This thread is about some seductive ideas that sound very smart but are actually a massive waste of time when building agentic AI. You can read through a large discussion that happened on Twitter about this.
-
-[Post on X](https://x.com/arafatkatze/status/1957850152909119955)
-
-## Agentic search
-
-Agentic search is a very difficult unsolved problem and has historically had all different kinds of strategies. The most common ones are grep and vector search, but each has its pitfalls. It's still unclear to me what the actual answers are here.
-
-[Post on X](https://x.com/arafatkatze/status/1988524692832235899)
-
-## Self hosting inference mini book
-
-A mini book on self-hosting inference, covering the practical details of running your own inference stack.
-
-[Post on X](https://x.com/arafatkatze/status/2084668541270397223)
-
-## Recursive self improvement
-
-A striking example of recursive self improvement in action: an agent improving its own harness to boost its performance and cut its run cost.
-
-[Post on X](https://x.com/cline/status/2082544250148057240)
-
-## Open source model labs
-
-This post is about how open source model labs like MiniMax are actually doing extraordinary work with smaller models, which are just as good as the larger ones.
-
-[Post on X](https://x.com/arafatkatze/status/2003367582896914686)
-
-## Doing things and telling people
-
-Many of us are just lurking through the internet and not sharing, thinking our ideas are not worth sharing, and this post explains why sharing ideas is critical not just for yourself but for the world.
-
-[Post on X](https://x.com/arafatkatze/status/2003526045069386145)
+This is an interactive page; open it in a browser: https://arafatkatze.com/computer-use-field-notes/
 
 ---
 More about the author: https://arafatkatze.com/ai.md
@@ -1432,8 +1432,6 @@ More about the author: https://arafatkatze.com/ai.md
 
 These are messages to people I've known, loved, disappointed, or been shaped by. Names are omitted intentionally, because perhaps you've known these people too.
 
-> ✨ **There's an interactive version of this.** Read these as [Stories from my night sky](https://arafatkatze.com/nightsky/): every message becomes a real star, one of twenty-four. Hover a star to glimpse its message; click to read the whole thing.
-
 1. You are a good dude and I see so much potential in you, please prove me right by doing something really cool and awesome with your life.
 2. You changed my life upside down for the better but my own shame got in between us, I am so sorry for disappointing you in all the ways that I did and hopefully someday you will be able to forgive me.
 
@@ -1721,21 +1719,6 @@ timeline of blood tests and daily activity since 2018, and a blanket knitted
 from 834 nights of sleep. The data behind each page is published as JSON.
 
 [See the pages and the film →](/open-health/)
-
----
-More about the author: https://arafatkatze.com/ai.md
-
-
-# Stories from my night sky
-
-> a small constellation of the people who shaped me — hover any star, read their story.
-
-- Author: Ara Khan (Arafat Khan, @arafatkatze)
-- Type: Project
-- Category: art
-- Canonical page: https://arafatkatze.com/nightsky/
-
-This is an interactive page; open it in a browser: https://arafatkatze.com/nightsky/
 
 ---
 More about the author: https://arafatkatze.com/ai.md
