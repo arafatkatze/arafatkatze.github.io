@@ -3,7 +3,7 @@ layout: page
 title: Open-sourcing evals for open-weight agents
 description: The Hill Climber's Checklist for evaluating open-weight agents, with scores, tradeoffs, and public traces.
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1788040939/open-weight-agent-evals/hero.png
-importance: 1
+importance: 7
 category: work
 permalink: /projects/open-weight-agent-evals/
 ---
