@@ -257,6 +257,15 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Placeholder rebuilds of other sites' designs; they carry noindex on purpose.
+  - scope:
+      path: "fab2-replica"
+    values:
+      sitemap: false
+  - scope:
+      path: "html-review-replica"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
