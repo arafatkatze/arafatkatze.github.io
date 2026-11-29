@@ -41,7 +41,7 @@ bento_tiles:
     type: card
     excerpt: "This whole site, reimagined as a tiny desktop operating system. Click to boot it up."
 
-  # Row 2: art + book + math of love (wide)
+  # Row 2: art + book + open health (wide)
   - title: Art
     label: Writing · Philosophy
     link: /philosophy/2026/06/19/art
@@ -56,10 +56,10 @@ bento_tiles:
     author: Rainer Maria Rilke
     badge: Read
 
-  - title: Mathematics of Love
-    label: Projects · Art
-    link: /projects/mathmaking/
-    image: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_900/v1766803299/59a8cbc7-95fc-5b34-8d83-53f7729a6786_vvlnqo.jpg
+  - title: Open-sourcing my health
+    label: Projects · Health
+    link: /open-health/
+    image: /open-health/media/poster.jpg
     type: image
     span: wide
 
