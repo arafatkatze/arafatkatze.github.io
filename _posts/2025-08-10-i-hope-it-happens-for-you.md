@@ -51,7 +51,7 @@ A few magical things that happened:
 
 - Mrs X met Mr H(another guy we know) matched with each other. I knew both of them and they know each other. The sheer surprise of this boggles my brain. We live in a small world.
 - A guy got there late, so he couldn't pick his card in time. Later, when I showed him matches with the card of his name, one match was actually his friend and she was hanging out with him the whole time.
-- The whole system ran on algorithms and weighted matching—a blend of hard filters, compatibility scores, and a bit of LLM magic to parse personalities. If you're curious about how we actually built the matching system (or want to geek out on the math), I wrote a technical deep-dive [here](https://arafatkatze.github.io/projects/mathmaking/).
+- The whole system ran on algorithms and weighted matching—a blend of hard filters, compatibility scores, and a bit of LLM magic to parse personalities. If you're curious about how we actually built the matching system (or want to geek out on the math), I wrote a technical deep-dive [here](https://arafatkatze.com/projects/mathmaking/).
 
 I really hope that everyone had a good time.
 Overall the intent of this event was to get the room "popping" just get people to talk to each feel their "vibes" and then people get each other's numbers and hopefully they talk and feel some spark.

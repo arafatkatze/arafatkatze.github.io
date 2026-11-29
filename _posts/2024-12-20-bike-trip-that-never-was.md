@@ -41,7 +41,7 @@ So here I am, 29 years old, choosing between two things that will only happen on
 
 The AGI pulled me harder. It pulled me so fucking hard I couldn't think of doing anything else.
 
-Which brings me to the absurd part: I'm actively working to make my own career obsolete. I am working at [cline.bot](http://cline.bot) and this AI coding agent I'm building? If it works and it will the world of software as we know it will cease to exist. Or become so different it'll never feel the same again.
+Which brings me to the absurd part: I'm actively working to make my own career obsolete. I am working at [cline.bot](https://cline.bot) and this AI coding agent I'm building? If it works and it will the world of software as we know it will cease to exist. Or become so different it'll never feel the same again.
 
 I am ending my biking trip to end my career. And it seems like every line of code I write is a eulogy. Every feature I ship brings us closer to not needing me anymore. It's a personal crusade to basically make myself irrelevant.
 
