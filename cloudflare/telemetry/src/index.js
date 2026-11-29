@@ -85,9 +85,15 @@ async function markdownFor(request, url) {
   if (!/text\/markdown/i.test(accept) || ASSET.test(url.pathname) || /\.(md|txt)$/i.test(url.pathname)) return null;
   const p = url.pathname;
   const path = p === "/" ? "/ai.md" : p.endsWith("/") ? `${p}index.md` : p.endsWith(".html") ? p.replace(/\.html$/, ".md") : `${p}.md`;
-  const res = await fetch(new Request(new URL(path, url), { method: request.method, headers: request.headers }));
+  // A path like "//other.host/" would resolve to another host and turn this
+  // into an open proxy. Build the target from this origin and refuse anything
+  // that lands elsewhere.
+  const target = new URL(`${url.origin}/${path.replace(/^[/\\]+/, "")}`);
+  if (target.origin !== url.origin) return null;
+  const res = await fetch(new Request(target, { method: request.method, headers: request.headers }));
   if (!res.ok) return null;
   const response = new Response(res.body, res);
+  response.headers.delete("set-cookie");
   response.headers.set("content-type", "text/markdown; charset=utf-8");
   response.headers.set("vary", "Accept");
   response.headers.set("link", `<${url.origin}${p}>; rel="canonical"`);
@@ -150,7 +156,14 @@ function authorized(request, env, url) {
   if (!env.STATS_KEY) return false;
   const fromQuery = url.searchParams.get("key");
   const cookie = (request.headers.get("cookie") || "").match(/(?:^|;\s*)stats_key=([^;]+)/);
-  const given = fromQuery || (cookie && decodeURIComponent(cookie[1])) || "";
+  let given = fromQuery || "";
+  if (!given && cookie) {
+    try {
+      given = decodeURIComponent(cookie[1]);
+    } catch {
+      return false;
+    }
+  }
   if (given.length !== env.STATS_KEY.length) return false;
   let diff = 0;
   for (let i = 0; i < given.length; i++) diff |= given.charCodeAt(i) ^ env.STATS_KEY.charCodeAt(i);
@@ -158,7 +171,14 @@ function authorized(request, env, url) {
 }
 
 async function stats(request, env, ctx, url) {
-  const noStore = { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" };
+  const noStore = {
+    "cache-control": "no-store",
+    "x-robots-tag": "noindex, nofollow",
+    // The dashboard is plain HTML with inline CSS and no scripts.
+    "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+  };
   if (!authorized(request, env, url)) {
     return new Response("Not found", { status: 404, headers: noStore });
   }
