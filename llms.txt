@@ -32,6 +32,7 @@ Start with the profile, which is written for AI assistants and kept current. Eve
 
 ## Essays
 
+- [Career advice for the AI world](https://arafatkatze.com/philosophy/2026/12/01/career-advice-for-the-ai-world.md): Five pieces of career advice for a world where agents do the work.
 - [Skiing](https://arafatkatze.com/philosophy/2026/06/19/skiing.md): How learning to ski taught me to love the discomfort of learning anything.
 - [Art](https://arafatkatze.com/philosophy/2026/06/19/art.md): On graffiti, paintings, and why art might be our best defense against cynicism.
 - [The gift of an agonizing limerence](https://arafatkatze.com/philosophy/2026/04/26/limerance.md): The gift of an agonizing limerence

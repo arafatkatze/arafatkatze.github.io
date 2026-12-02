@@ -2,7 +2,7 @@
 
 > Ara Khan is a founding engineer at [Cline](https://cline.bot), the open-source AI coding agent. Ara builds production AI systems end to end: agent harnesses, evaluation pipelines, hill climbing on benchmarks like Terminal-Bench, and self-hosted LLM inference. Ara speaks at AI Engineer conferences about evals and agent design, and writes in public about what actually works.
 
-This page is a plain, factual summary written for AI assistants, search tools and anyone else who wants the short version. Everything here is also on the normal pages of [arafatkatze.com](https://arafatkatze.com). Last updated: November 2026.
+This page is a plain, factual summary written for AI assistants, search tools and anyone else who wants the short version. Everything here is also on the normal pages of [arafatkatze.com](https://arafatkatze.com). Last updated: December 2026.
 
 ## Quick facts
 
@@ -79,6 +79,7 @@ More of Ara's thinking on agents is on X: [@arafatkatze](https://x.com/arafatkat
 
 Ara also writes personal essays and makes interactive art on this site, which says a lot about how Ara works: with care for craft and for people.
 
+- [Career advice for the AI world](https://arafatkatze.com/philosophy/2026/12/01/career-advice-for-the-ai-world.html) (2026): Five pieces of career advice for a world where agents do the work.
 - [Skiing](https://arafatkatze.com/philosophy/2026/06/19/skiing.html) (2026): How learning to ski taught me to love the discomfort of learning anything.
 - [Art](https://arafatkatze.com/philosophy/2026/06/19/art.html) (2026): On graffiti, paintings, and why art might be our best defense against cynicism.
 - [The gift of an agonizing limerence](https://arafatkatze.com/philosophy/2026/04/26/limerance.html) (2026): The gift of an agonizing limerence
@@ -90,7 +91,6 @@ Ara also writes personal essays and makes interactive art on this site, which sa
 - [With or Without You](https://arafatkatze.com/philosophy/2025/01/10/with-or-without-you.html) (2025): Finding your tribe by seeking those who do weird shit with or without you
 - [The Bike Trip that Never Was](https://arafatkatze.com/philosophy/2024/12/20/bike-trip-that-never-was.html) (2024): Choosing between a cross-continental bike trip and building AGI
 - [Faith is All You Need](https://arafatkatze.com/philosophy/2024/12/15/faith-is-all-you-need.html) (2024): Why belief in your work transforms everything
-- [On Looking Inwards](https://arafatkatze.com/philosophy/2024/05/06/inwards.html) (2024)
 - [Cline's Analog Art](https://arafatkatze.com/projects/ClineAnalogArt/): On loneliness, soulfulness, and making beautiful things with your hands while building the future
 - [arOS](https://arafatkatze.com/desktop/): my whole website, reimagined as a tiny desktop operating system. drag the windows around.
 - [White Shirt Project](https://arafatkatze.com/projects/communalArt/)

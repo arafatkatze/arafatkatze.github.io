@@ -58,7 +58,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/pixels/";
           },
-        },{id: "post-skiing",
+        },{id: "post-career-advice-for-the-ai-world",
+        
+          title: "Career advice for the AI world",
+        
+        description: "Five pieces of career advice for a world where agents do the work.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/philosophy/2026/12/01/career-advice-for-the-ai-world.html";
+          
+        },
+      },{id: "post-skiing",
         
           title: "Skiing",
         
