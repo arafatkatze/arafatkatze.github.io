@@ -357,7 +357,12 @@
         mapShapes[key][0].setAttribute("aria-pressed", key === slug ? "true" : "false");
       });
       // Draw the active country last so its outline is not covered by neighbours.
-      if (path && path.parentNode) path.parentNode.appendChild(path);
+      // Moving a node drops its focus, so put it back for keyboard users.
+      if (path && path.parentNode && path.parentNode.lastElementChild !== path) {
+        var hadFocus = document.activeElement === path;
+        path.parentNode.appendChild(path);
+        if (hadFocus) path.focus({ preventScroll: true });
+      }
     }
 
     function initMap() {

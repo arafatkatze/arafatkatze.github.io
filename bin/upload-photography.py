@@ -37,7 +37,7 @@ def slug_for(name: str) -> str:
 
 
 def has_gps(data: bytes) -> bool:
-    """True if a JPEG's Exif block points at a GPS directory (tag 0x8825)."""
+    """True if a JPEG carries coordinates: an Exif GPS directory (tag 0x8825) or GPS fields in XMP."""
     i = 2
     while i + 4 <= len(data) and data[i] == 0xFF:
         marker, size = data[i + 1], int.from_bytes(data[i + 2 : i + 4], "big")
@@ -50,6 +50,8 @@ def has_gps(data: bytes) -> bool:
             for n in range(int.from_bytes(tiff[ifd : ifd + 2], order)):
                 if int.from_bytes(tiff[ifd + 2 + 12 * n : ifd + 4 + 12 * n], order) == 0x8825:
                     return True
+        elif marker == 0xE1 and (b"GPSLatitude" in data[i + 4 : i + 2 + size] or b"GPSLongitude" in data[i + 4 : i + 2 + size]):
+            return True  # coordinates stored in an XMP packet
         i += 2 + size
     return False
 
