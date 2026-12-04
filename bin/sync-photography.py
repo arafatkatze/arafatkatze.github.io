@@ -135,7 +135,6 @@ def main() -> int:
         "# To regenerate after uploading new photos / folders to Cloudinary, run:",
         "#",
         "#   CLOUDINARY_KEY=... CLOUDINARY_SECRET=... bin/sync-photography.py",
-        "",
         "projects:",
     ]
 

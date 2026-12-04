@@ -9,7 +9,6 @@
 #   CLOUDINARY_KEY=... CLOUDINARY_SECRET=... bin/sync-photography.py
 
 projects:
-
   - slug: brazil
     title: "Brazil"
     description: ""
