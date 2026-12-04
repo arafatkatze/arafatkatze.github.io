@@ -42,6 +42,108 @@
   display: none;
 }
 
+/* World map
+ *
+ * Inline SVG from _includes/photography-world-map.svg. photography.js adds
+ * .is-visited to every country that has a project and .is-active to the one
+ * on show; small countries also get a dot so they can be seen and clicked. */
+.photo-map {
+  max-width: min(980px, 100%);
+  margin: 0 auto 1.25rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.photo-map[hidden] {
+  display: none;
+}
+
+.photo-map__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.photo-map__country {
+  fill: var(--global-text-color, #1c1c1d);
+  fill-opacity: 0.09;
+  stroke: var(--global-bg-color, #fff);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  transition:
+    fill 200ms ease,
+    fill-opacity 200ms ease;
+}
+
+.photo-map__country.is-visited {
+  fill-opacity: 0.6;
+  cursor: pointer;
+  outline: none;
+}
+
+.photo-map__country.is-visited.is-hover,
+.photo-map__country.is-visited:focus-visible {
+  fill-opacity: 1;
+}
+
+.photo-map__country.is-active,
+.photo-map__country.is-active.is-hover {
+  fill: var(--global-theme-color, #b509ac);
+  fill-opacity: 1;
+}
+
+.photo-map__dot {
+  fill: var(--global-text-color, #1c1c1d);
+  stroke: var(--global-bg-color, #fff);
+  stroke-width: 1;
+  cursor: pointer;
+  transition:
+    fill 200ms ease,
+    r 200ms ease;
+}
+
+.photo-map__dot.is-hover {
+  r: 5.5px;
+}
+
+.photo-map__dot.is-active {
+  fill: var(--global-theme-color, #b509ac);
+  r: 5.5px;
+}
+
+.photo-map__label {
+  text-align: center;
+  margin: 0.6rem 0 0;
+  min-height: 1.4em;
+  color: var(--global-text-color-light, #6a6a6a);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 540px) {
+  .photo-map {
+    padding: 0 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .photo-map__dot {
+    r: 7px;
+    stroke-width: 1.5;
+  }
+  .photo-map__dot.is-active,
+  .photo-map__dot.is-hover {
+    r: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-map__country,
+  .photo-map__dot {
+    transition: none;
+  }
+}
+
 /* Project switcher (pill bar)
  *
  * Wrap (.photo-gallery__projects-wrap) hosts the scrollable nav plus two

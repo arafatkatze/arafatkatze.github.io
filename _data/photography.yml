@@ -9,7 +9,6 @@
 #   CLOUDINARY_KEY=... CLOUDINARY_SECRET=... bin/sync-photography.py
 
 projects:
-
   - slug: brazil
     title: "Brazil"
     description: ""
@@ -19,6 +18,26 @@ projects:
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780547663/2022-12-19_16-00-48_729_jlp4iy.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780547664/2022-12-30_12-15-12_246_whtx0w.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780547665/2022-12-30_12-30-38_836_i79o28.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422459/brazil-0c2bf0a2bc680e9e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422446/brazil-13211993cee79a13.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422458/brazil-2f9f643e018652b3.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422460/brazil-4ab47dd70fdeba6e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422451/brazil-500899ec0b4fdd24.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422462/brazil-5b88567b2c8f71a4.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796421555/brazil-5bdef04cad3d4c0e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422452/brazil-64f3c42d33e7b608.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422444/brazil-78a68cdad6f3342a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422456/brazil-8188021af86ee858.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422463/brazil-826482d649eff4e4.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422445/brazil-86c0f4f21986576e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422450/brazil-932e1fa36cf76d40.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796421554/brazil-a68c27e9bb5e46a1.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422453/brazil-a98ed8bac9638a43.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422441/brazil-abc550c646a72c3d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422464/brazil-b09f2c060d634fea.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422442/brazil-b77eeb5a3d096117.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422448/brazil-d605a82bef256919.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422455/brazil-f6c7022cb1f6e23c.jpg
 
   - slug: canada
     title: "Canada"
@@ -48,6 +67,71 @@ projects:
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780197671/2025-12-10_11-08-04_824_vxusvk.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780197628/2025-12-12_07-13-13_813_ggkv8s.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780197639/2025-12-20_11-06-05_612_gjzku8.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422490/canada-15e91b8a725a184b.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422481/canada-1604b22dab505ac4.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422485/canada-1747aa27a3201c76.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422468/canada-1fe4153aefc1629a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422470/canada-250842bab05bc1bd.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422480/canada-2bd6d2a57a219711.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422482/canada-3defd48006840fe1.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422491/canada-4d16f9b0a56a0153.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422473/canada-5945d47984438460.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422476/canada-59f281b2ce40b651.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422471/canada-7e9afb140f3689b9.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422472/canada-833044fe2d7bc543.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422477/canada-96142ab500ce2f7c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422467/canada-9d097c6df951d428.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422488/canada-b368cbc5aa6620ce.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422489/canada-ca841619b00b288c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422466/canada-caef35d2d80049f5.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422486/canada-d6c03b06ae7bb68c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422474/canada-d8d888601e6f3cd2.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422479/canada-ed53a5c60c114663.jpg
+
+  - slug: el-salvador
+    title: "El Salvador"
+    description: ""
+    images:
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422505/el-salvador-007cdf473c62210e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422508/el-salvador-0938815e6e533c0a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422500/el-salvador-1f70656bc50b6bc0.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422504/el-salvador-3eeaa880ea3b7a25.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422508/el-salvador-3f181d79777efd97.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422498/el-salvador-45d21aef107b1618.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422494/el-salvador-4ec824a5af60bfa4.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422497/el-salvador-71ec09be7c1a7c6e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422503/el-salvador-8c2de4baeb118879.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422496/el-salvador-91e39ec029835ccf.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422506/el-salvador-9fd8d1dd257f25c1.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422501/el-salvador-be745577de916d4a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422499/el-salvador-d6f9a97d3512e808.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422495/el-salvador-e67ea5ca9b967212.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422492/el-salvador-fa5fae60bbf9eeba.jpg
+
+  - slug: france
+    title: "France"
+    description: ""
+    images:
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422527/france-158dd7ee1c79b7a6.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422548/france-1a54b461c7cd9d59.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422518/france-1b26c37657f454e0.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422513/france-3861a6681ee19c16.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422519/france-42648ba37ebe5da0.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422522/france-48c694b79436edc6.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422526/france-49fdec8cf5124396.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422511/france-502838d7d66c2dc7.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422524/france-69289d8d76e8a846.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422517/france-7482664c519a19cf.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422549/france-9579c17a95d87916.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422551/france-98d0be88ce4884ae.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422525/france-b1391ebc36f940e6.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422510/france-c29836a87328b81f.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422530/france-cd1c95fdefeb2eae.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422529/france-ce195a4da05cb9ae.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422521/france-d16213708a7917fd.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422516/france-d402a637db36a277.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422515/france-da0a069248c55f97.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422512/france-dc07319cf1c6670c.jpg
 
   - slug: guatemala
     title: "Guatemala"
@@ -62,6 +146,26 @@ projects:
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780547684/2023-10-22_07-12-43_646_dojcv4.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780547686/2023-11-04_18-40-26_122_shlw8m.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780547685/2023-12-07_17-39-08_530_ceumuy.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422543/guatemala-093c76d960022f04.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422547/guatemala-2e8b90cc6b101ab2.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422541/guatemala-3e4f9b9dae9a1d2a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422553/guatemala-469d66ee5ea569cb.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422556/guatemala-5dae6f6f14952fec.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422554/guatemala-7261b099d5642b19.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422536/guatemala-79807a71055a2f82.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422552/guatemala-86343a4a7703fc77.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422546/guatemala-9c9eb74c5308308c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422548/guatemala-b39ee3da7ed17c63.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422534/guatemala-c4a306f3952c637c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422539/guatemala-c75f67c3f7c2a10a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422540/guatemala-c84947ff594bc72b.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422551/guatemala-d32eaa766533044c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422550/guatemala-d44af29488542935.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422542/guatemala-d98986ce63fb8e24.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422532/guatemala-e518ff9eef32b0c8.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422537/guatemala-e937bdf71347aa29.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422533/guatemala-f2a3fa3912bcd4c8.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422545/guatemala-fdd9c34ff7b87f14.jpg
 
   - slug: india
     title: "India"
@@ -74,6 +178,56 @@ projects:
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1781802701/2024-01-17_04-22-51_123_vnswhz.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1781802701/2024-01-17_04-51-00_356_wyedkz.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1781802701/2025-11-14_18-06-55_713_dfnyc7.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422563/india-02aba6d0d933c258.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422557/india-0c0da5400e343650.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422568/india-1a65190402a41aed.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422565/india-2d87ac0884056445.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422559/india-359b17a713a0dc94.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422561/india-41056d2f2c3daccb.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422562/india-8edf9235ef40b64d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422566/india-a53678b3e0f7a1ec.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422558/india-ee1de0b8607f04c7.jpg
+
+  - slug: mexico
+    title: "Mexico"
+    description: ""
+    images:
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422546/mexico-067b9e8c4f1a027d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422538/mexico-092408d05823e438.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422540/mexico-0d7b81f01171576c.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422550/mexico-17ab551921a5578a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422547/mexico-1fb1323f96f06817.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422551/mexico-52f862b9ca5259fc.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422555/mexico-5edba70db3aae42d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422542/mexico-6ce91a7d27bef4be.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422535/mexico-72f2bf733b41b001.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422533/mexico-8518f9a1ebf1714d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422556/mexico-954ef205223eadc2.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422554/mexico-a00307e9326c4f05.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422532/mexico-a67e0bf8ae83bd67.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422536/mexico-b3cbf058bb831a0f.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422553/mexico-ba4a946258bba379.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422544/mexico-bd6d6a072e8d77b7.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422537/mexico-c1bba93cd21adb96.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422545/mexico-d4de4e919d9e40bf.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422548/mexico-e652e93448c33e45.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422541/mexico-f7585f4f39805df3.jpg
+
+  - slug: netherlands
+    title: "Netherlands"
+    description: ""
+    images:
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422532/netherlands-01bee019a8974def.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422541/netherlands-225397b4321ea2f7.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422544/netherlands-2d6ff388726cf79e.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422535/netherlands-398d86c3c6b1c8ab.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422545/netherlands-500bbc641438f74a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422539/netherlands-6cb1b4252962fe51.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422534/netherlands-9011922254f8f728.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422533/netherlands-9031008df2ba5ef1.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422537/netherlands-afff7e171e800e46.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422540/netherlands-c3389834ed0dfa4d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422543/netherlands-e41c704660d4bdf6.jpg
 
   - slug: peru
     title: "Peru"
@@ -145,3 +299,23 @@ projects:
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780197643/2026-05-15_14-21-58_146_fcijqg.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780197661/2026-05-17_15-06-23_379_ucwlmv.jpg
       - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1780197631/SZuB0qv8T5uHii7ixNBdOA_n6vqj6.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422552/united-states-0cd32db85035e339.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422546/united-states-1291a6bad6f57612.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422559/united-states-1a6d9ae7ee5957ad.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422540/united-states-1c9af421853219d4.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422542/united-states-21fe9020f59c333d.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422547/united-states-4806a0a995c9bb71.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422550/united-states-5bd38d31b62e73e7.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422556/united-states-69d165fbf2051d5a.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422544/united-states-6fe5e4455ae6e332.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422555/united-states-7f56c45e37b208ec.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422558/united-states-80d09d6e390a1021.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422557/united-states-80d4233e5c7ca5a8.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422560/united-states-99081b0e268e4de7.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422548/united-states-9a2a6b352e00dc7b.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422538/united-states-c06e8953a3676e9f.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422541/united-states-cae7302c398df7bb.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422537/united-states-f117c1b1e96b8070.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422551/united-states-f34a892190365610.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422553/united-states-f6e8ad43f4e702f1.jpg
+      - https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_1600/v1796422545/united-states-f9f34ec8833f3495.jpg
