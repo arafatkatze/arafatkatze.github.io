@@ -77,9 +77,17 @@ def upload(key: str, secret: str, path: Path, folder: str, public_id: str) -> st
     req = urllib.request.Request(
         f"{API_BASE}/image/upload", data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}
     )
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        out = json.load(resp)
-    return "existing" if out.get("existing") else "uploaded"
+    for attempt in range(5):  # flaky connections drop large POSTs; the upload is idempotent
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                out = json.load(resp)
+            return "existing" if out.get("existing") else "uploaded"
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, OSError):
+            if attempt == 4:
+                raise
+            time.sleep(2**attempt)
 
 
 def main() -> int:
