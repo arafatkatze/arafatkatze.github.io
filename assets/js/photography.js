@@ -3,7 +3,8 @@
  *
  * Reads a JSON blob describing all photo projects, renders the active
  * project's grid, wires up the pill switcher (with deep-link via
- * ?project=<slug>), and handles the lightbox (click + keyboard).
+ * ?project=<slug>), lights up the world map (a second switcher for projects
+ * that are countries), and handles the lightbox (click + keyboard).
  */
 (function () {
   "use strict";
@@ -135,6 +136,8 @@
         pill.classList.toggle("is-active", isActive);
         pill.setAttribute("aria-selected", isActive ? "true" : "false");
       });
+
+      markActiveOnMap(slug);
 
       renderGrid(project);
 
@@ -313,6 +316,130 @@
       }
     });
 
+    /* ---------- World map ----------
+     *
+     * Every <path> in the map carries data-slug (the project slug that
+     * country would have). Countries with a project become buttons; ones too
+     * small to hit at map scale also get a dot. Projects that are not a
+     * country simply have no shape here and stay pill-only. */
+
+    var SVG_NS = "http://www.w3.org/2000/svg";
+    var SMALL_COUNTRY_AREA = 260; // viewBox units squared (map is 1000 wide)
+    var map = document.getElementById("photo-map");
+    var mapLabel = document.getElementById("photo-map-label");
+    var mapShapes = {}; // slug -> [path, dot?]
+    var mapDefaultLabel = "";
+
+    function plural(n, word) {
+      return n + " " + word + (n === 1 ? "" : "s");
+    }
+
+    function mapLabelFor(slug) {
+      var project = bySlug[slug];
+      return project.title + " \u00b7 " + plural((project.images || []).length, "photograph");
+    }
+
+    function setMapHover(slug, on) {
+      (mapShapes[slug] || []).forEach(function (el) {
+        el.classList.toggle("is-hover", on);
+      });
+      if (mapLabel) mapLabel.textContent = on ? mapLabelFor(slug) : mapDefaultLabel;
+    }
+
+    function markActiveOnMap(slug) {
+      Object.keys(mapShapes).forEach(function (key) {
+        mapShapes[key].forEach(function (el) {
+          el.classList.toggle("is-active", key === slug);
+        });
+      });
+      var path = mapShapes[slug] && mapShapes[slug][0];
+      Object.keys(mapShapes).forEach(function (key) {
+        mapShapes[key][0].setAttribute("aria-pressed", key === slug ? "true" : "false");
+      });
+      // Draw the active country last so its outline is not covered by neighbours.
+      if (path && path.parentNode) path.parentNode.appendChild(path);
+    }
+
+    function initMap() {
+      if (!map) return;
+      var dots = map.querySelector(".photo-map__dots");
+      var countryCount = 0;
+      var photoCount = 0;
+
+      // Shown before measuring: getBBox() reports nothing for hidden SVG.
+      map.hidden = false;
+
+      projects.forEach(function (project) {
+        var path = map.querySelector('.photo-map__country[data-slug="' + project.slug + '"]');
+        if (!path) return;
+        countryCount += 1;
+        photoCount += (project.images || []).length;
+        path.classList.add("is-visited");
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        path.setAttribute("aria-label", mapLabelFor(project.slug));
+        var shapes = [path];
+
+        var box = null;
+        try {
+          box = path.getBBox();
+        } catch (e) {
+          /* not laid out yet; treat as large */
+        }
+        if (dots && box && box.width * box.height < SMALL_COUNTRY_AREA) {
+          var dot = document.createElementNS(SVG_NS, "circle");
+          dot.setAttribute("class", "photo-map__dot");
+          dot.setAttribute("cx", path.getAttribute("data-cx"));
+          dot.setAttribute("cy", path.getAttribute("data-cy"));
+          dot.setAttribute("r", "4");
+          dot.setAttribute("aria-hidden", "true");
+          dots.appendChild(dot);
+          shapes.push(dot);
+        }
+
+        shapes.forEach(function (el) {
+          el.setAttribute("data-project-slug", project.slug);
+        });
+        mapShapes[project.slug] = shapes;
+      });
+
+      if (!countryCount) {
+        map.hidden = true;
+        return;
+      }
+      mapDefaultLabel = countryCount + (countryCount === 1 ? " country" : " countries") + " \u00b7 " + plural(photoCount, "photograph");
+      if (mapLabel) mapLabel.textContent = mapDefaultLabel;
+
+      function slugOf(event) {
+        var el = event.target.closest && event.target.closest("[data-project-slug]");
+        return el && map.contains(el) ? el.getAttribute("data-project-slug") : null;
+      }
+
+      map.addEventListener("click", function (event) {
+        var slug = slugOf(event);
+        if (slug && slug !== activeSlug) setActiveProject(slug, { updateUrl: true });
+      });
+      map.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        var slug = slugOf(event);
+        if (!slug) return;
+        event.preventDefault();
+        if (slug !== activeSlug) setActiveProject(slug, { updateUrl: true });
+      });
+      ["mouseover", "focusin"].forEach(function (type) {
+        map.addEventListener(type, function (event) {
+          var slug = slugOf(event);
+          if (slug) setMapHover(slug, true);
+        });
+      });
+      ["mouseout", "focusout"].forEach(function (type) {
+        map.addEventListener(type, function (event) {
+          var slug = slugOf(event);
+          if (slug) setMapHover(slug, false);
+        });
+      });
+    }
+
     /* ---------- Back/forward nav between projects ---------- */
 
     window.addEventListener("popstate", function () {
@@ -322,6 +449,7 @@
 
     /* ---------- Boot ---------- */
 
+    initMap();
     setActiveProject(readSlugFromUrl(), { updateUrl: false });
 
     // Pill widths depend on font + layout; recheck overflow once layout

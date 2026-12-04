@@ -24,6 +24,15 @@ photography: true
     <p class="photo-gallery__caption" id="photo-gallery-caption" hidden></p>
   </header>
 
+  <!-- World map: photography.js lights up every country that has a project
+       and makes it a second way to switch project. Hidden until JS has done
+       that, so without JS the pill bar below is the only switcher.
+       Regenerate the SVG with bin/build-photography-map.py. -->
+  <div class="photo-map" id="photo-map" hidden>
+    {% include photography-world-map.svg %}
+    <p class="photo-map__label" id="photo-map-label"></p>
+  </div>
+
   <div class="photo-gallery__projects-wrap" data-overflow="false">
     <button
       type="button"
