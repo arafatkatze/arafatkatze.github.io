@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-travel",
           title: "Travel",
-          description: "Places I&#39;ve been lucky enough to explore",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/travel/";
