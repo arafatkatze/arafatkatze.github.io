@@ -73,7 +73,9 @@ const CLOUD_ASN_ORG =
 // some other cloud network is a scanner borrowing it (seen: "ClaudeBot",
 // "GPTBot", "Bingbot" from Google Cloud, asking only for .env and .git).
 // A name from a home ISP stays as is: Claude-User fetches run on people's
-// own machines, so they are not cloud traffic.
+// own machines, so they are not cloud traffic. Anthropic also crawls from
+// Google Cloud (its published list includes 34.162.230.222), so Google counts
+// as Anthropic's network too.
 const OPERATOR = {
   Googlebot: /google/i,
   "Google-Agent": /google/i,
@@ -82,10 +84,10 @@ const OPERATOR = {
   GPTBot: /microsoft|openai/i,
   "ChatGPT-User": /microsoft|openai/i,
   "OAI-SearchBot": /microsoft|openai/i,
-  ClaudeBot: /anthropic/i,
-  "Claude-User": /anthropic/i,
-  "Claude-SearchBot": /anthropic/i,
-  "anthropic-ai": /anthropic/i,
+  ClaudeBot: /anthropic|google/i,
+  "Claude-User": /anthropic|google/i,
+  "Claude-SearchBot": /anthropic|google/i,
+  "anthropic-ai": /anthropic|google/i,
   Applebot: /apple/i,
   "Applebot-Extended": /apple/i,
   Amazonbot: /amazon/i,
