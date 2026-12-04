@@ -2,6 +2,7 @@
 layout: page
 title: Travel
 permalink: /travel/
+description: Places I've been lucky enough to explore
 nav: true
 nav_order: 6
 ---
@@ -178,7 +179,75 @@ nav_order: 6
     border-width: 0 2px 2px 0;
   }
 
-  /* --- Stats (theme-responsive) --- */
+  /* --- Stats & destinations (theme-responsive) --- */
+
+  .travel-dest-panel {
+    background: var(--tw-card-bg);
+    border: 1px solid var(--tw-card-border);
+    border-radius: 8px;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    transition: background 0.5s ease, border-color 0.5s ease;
+  }
+
+  .travel-dest-header {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--tw-card-accent);
+    text-transform: uppercase;
+    padding: 14px 20px 10px;
+    border-bottom: 1px solid var(--tw-card-accent-faint);
+    margin: 0;
+    font-weight: 600;
+    transition: color 0.5s ease, border-color 0.5s ease;
+  }
+
+  .travel-dest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .travel-dest-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--tw-card-accent-faint);
+    transition: background 0.2s;
+    cursor: pointer;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  .travel-dest-item:hover {
+    background: var(--tw-card-accent-hover);
+  }
+
+  .travel-dest-marker {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tw-card-accent);
+    margin-right: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--tw-card-accent-glow);
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .travel-dest-name {
+    font-size: 0.85rem;
+    color: var(--tw-card-text);
+    flex: 1;
+    transition: color 0.5s ease;
+  }
+
+  .travel-dest-country {
+    font-size: 0.7rem;
+    color: var(--tw-card-accent-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.5s ease;
+  }
 
   .travel-stats {
     display: grid;
@@ -247,6 +316,10 @@ nav_order: 6
 
 </style>
 
+_The globe takes a few seconds to load._
+
+I [used to travel](https://arafatkatze.com/philosophy/2026/01/05/travelling.html) full-time with just a carry-on. 30+ countries, one 18kg suitcase. If you're curious how I fit my entire life into a single bag, [try packing it yourself](/pack/).
+
 <div class="travel-page">
 
 <div class="travel-wrapper">
@@ -267,6 +340,11 @@ nav_order: 6
 </div>
 
 <div class="travel-stats" id="travel-stats"></div>
+
+<div class="travel-dest-panel">
+  <p class="travel-dest-header">Destinations</p>
+  <ul class="travel-dest-list" id="travel-dest-list"></ul>
+</div>
 
 </div>
 
@@ -494,6 +572,18 @@ document.addEventListener("DOMContentLoaded", function () {
       globe.controls().autoRotateSpeed = 0.2;
     }, 4000);
   }
+
+  var listEl = document.getElementById('travel-dest-list');
+  destinations.forEach(function(d) {
+    var li = document.createElement('li');
+    li.className = 'travel-dest-item';
+    li.innerHTML =
+      '<span class="travel-dest-marker"></span>' +
+      '<span class="travel-dest-name">' + d.name + '</span>' +
+      '<span class="travel-dest-country">' + d.country + '</span>';
+    li.addEventListener('click', function() { flyToPoint(d); });
+    listEl.appendChild(li);
+  });
 
   globe.onPointClick(function(point) { flyToPoint(point); });
 });
