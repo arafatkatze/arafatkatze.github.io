@@ -67,7 +67,41 @@ const GENERIC_BOT =
 // usually a crawler in disguise (Ramp saw DeepSeek pose as 2017 Chrome).
 // Also proxy and scraping networks seen crawling every page as "Chrome".
 const CLOUD_ASN_ORG =
-  /amazon|aws|google cloud|google llc|microsoft|azure|alibaba|aliyun|tencent|huawei|digitalocean|ovh|hetzner|oracle|linode|akamai|vultr|choopa|contabo|scaleway|leaseweb|m247|datacamp|baidu|bytedance|volcano|kingsoft|ucloud|code200|techties|6 collyer quay|bright data|oxylabs|smartproxy|iproyal|netnut|soax/i;
+  /amazon|aws|google cloud|google llc|microsoft|azure|alibaba|aliyun|tencent|huawei|digitalocean|ovh|hetzner|oracle|linode|akamai|vultr|choopa|contabo|scaleway|leaseweb|m247|datacamp|baidu|bytedance|volcano|kingsoft|ucloud|code200|techties|6 collyer quay|bright data|oxylabs|smartproxy|iproyal|netnut|soax|byteplus|driftnet|censys|shodan|datacenter|data center|hosting|colocat/i;
+
+// The networks each named crawler really runs on. A crawler name sent from
+// some other cloud network is a scanner borrowing it (seen: "ClaudeBot",
+// "GPTBot", "Bingbot" from Google Cloud, asking only for .env and .git).
+// A name from a home ISP stays as is: Claude-User fetches run on people's
+// own machines, so they are not cloud traffic. Anthropic also crawls from
+// Google Cloud (its published list includes 34.162.230.222), so Google counts
+// as Anthropic's network too.
+const OPERATOR = {
+  Googlebot: /google/i,
+  "Google-Agent": /google/i,
+  Bingbot: /microsoft/i,
+  DuckDuckBot: /microsoft/i,
+  GPTBot: /microsoft|openai/i,
+  "ChatGPT-User": /microsoft|openai/i,
+  "OAI-SearchBot": /microsoft|openai/i,
+  ClaudeBot: /anthropic|google/i,
+  "Claude-User": /anthropic|google/i,
+  "Claude-SearchBot": /anthropic|google/i,
+  "anthropic-ai": /anthropic|google/i,
+  Applebot: /apple/i,
+  "Applebot-Extended": /apple/i,
+  Amazonbot: /amazon/i,
+  CCBot: /amazon/i,
+  PerplexityBot: /amazon|perplexity/i,
+  "Perplexity-User": /amazon|perplexity/i,
+  "meta-externalagent": /meta|facebook/i,
+  "Meta-ExternalFetcher": /meta|facebook/i,
+  Facebook: /meta|facebook/i,
+  PetalBot: /huawei/i,
+  YandexBot: /yandex/i,
+  Bytespider: /amazon|bytedance|byteplus|volcano/i,
+  Twitterbot: /twitter/i,
+};
 
 export const AI_REFERRERS = [
   [/(^|\.)chatgpt\.com$|(^|\.)chat\.openai\.com$/i, "chatgpt"],
@@ -88,7 +122,12 @@ export const AI_REFERRERS = [
 export function classify(ua, asOrg) {
   ua = ua || "";
   for (const [re, name, kind] of AGENTS) {
-    if (re.test(ua)) return { agent: name, kind };
+    if (!re.test(ua)) continue;
+    const operator = OPERATOR[name];
+    if (operator && asOrg && CLOUD_ASN_ORG.test(asOrg) && !operator.test(asOrg)) {
+      return { agent: `${name} (spoofed)`, kind: "suspect" };
+    }
+    return { agent: name, kind };
   }
   if (!ua || GENERIC_BOT.test(ua)) {
     const m = ua.match(/^([A-Za-z][\w.-]{1,40})/);

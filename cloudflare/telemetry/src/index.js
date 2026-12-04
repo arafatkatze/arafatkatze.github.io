@@ -29,7 +29,14 @@ const REDIRECTS = {
   "/projects/Skiing/": "/philosophy/2026/06/19/skiing",
   "/projects/Skiing": "/philosophy/2026/06/19/skiing",
   "/reading-highlights/null": "/reading-highlights/",
+  // The Night Sky project was removed in #190.
+  "/nightsky/": "/projects/",
+  "/nightsky": "/projects/",
 };
+
+// Raw data files (the JSON behind the interactive pages). Search engines
+// should send people to the pages that explain them, not to the files.
+const RAW_DATA = /\.(json|geojson|csv)(\.gz)?$/i;
 
 // Crawlers that read llms.txt and the .md copies sometimes keep the
 // punctuation after a link ("/ai.md):", "/ai.md."). No page ends that way.
@@ -62,7 +69,11 @@ export default {
       return md.response;
     }
 
-    const response = await fetch(request);
+    let response = await fetch(request);
+    if (RAW_DATA.test(url.pathname)) {
+      response = new Response(response.body, response);
+      response.headers.set("x-robots-tag", "noindex");
+    }
     ctx.waitUntil(log(request, response, env, url).catch(() => {}));
     return response;
   },
