@@ -135,6 +135,7 @@ def main() -> int:
         "# To regenerate after uploading new photos / folders to Cloudinary, run:",
         "#",
         "#   CLOUDINARY_KEY=... CLOUDINARY_SECRET=... bin/sync-photography.py",
+        "",
         "projects:",
     ]
 
@@ -153,8 +154,9 @@ def main() -> int:
             continue
         print(f"{title}: {len(resources)} images")
         total_images += len(resources)
+        if tab_count:
+            out.append("")
         tab_count += 1
-        out.append("")
         out.append(f"  - slug: {slug}")
         out.append(f"    title: {yaml_string(title)}")
         out.append('    description: ""')
