@@ -87,12 +87,10 @@ To portfolio allocate we can even use a frontier model to help refit the right c
 
 Inference itself is no longer static but polymorphic. You can see examples of that by [@togethercompute](https://x.com/togethercompute) here where depending on the kind of traffic the inference load shape itself could change
 
-<figure>
-  <video class="img-fluid rounded" width="1920" height="1152" controls muted loop playsinline preload="metadata" aria-label="Together AI chart showing inference throughput as traffic changes">
-    <source src="{{ '/assets/ai-world/traffic-shift.mp4' | relative_url }}" type="video/mp4">
-    <a href="{{ '/assets/ai-world/traffic-shift.mp4' | relative_url }}">Together AI chart showing inference throughput as traffic changes</a>
-  </video>
-</figure>
+{% include video.liquid
+  path="/assets/ai-world/traffic-shift.mp4" width="1920" height="1152"
+  title="Together AI chart showing inference throughput as traffic changes"
+  class="img-fluid rounded" controls=true muted=true loop=true %}
 
 You can then run agent swarms with lead agents and subagents for doing one-off probing tasks. So you have a constantly updating list of available compute and its highest ROI allocation of inference where each serves a different part. Putting a load balancer in front of all this that directs different requests to different compute endpoints can handle many scenarios like losing compute due to shut off or lower intelligence compute for easier questions and high intelligence compute for harder questions.
 
@@ -162,12 +160,10 @@ I'm not entirely sure what to make of this system. I find it incredibly cool as 
 
 Someone using this method to steal inference is the least of my worries. My worry is that if we combine model improvements + decrement in model sizes + cryptography breakthroughs this system will become more and more capable and become an intelligent virus that takes over systems all over the planet, It already works but it will only become even simpler to make. Most of the sub-parts of the system are completely functional right now but this system is inevitable and variants of this system already exist. As an example in just a couple of days this system can expand to many many nodes and killing of a few nodes auto triggers a leader election such that the other nodes keep expanding intelligently even if the root node is shut down. Remember paper clip maximizer?
 
-<figure>
-  <video class="img-fluid rounded" width="1440" height="810" controls muted loop playsinline preload="metadata" aria-label="Hydra illustration showing the network growing over fifteen simulated days">
-    <source src="{{ '/assets/ai-world/hydra.mp4' | relative_url }}" type="video/mp4">
-    <a href="{{ '/assets/ai-world/hydra.mp4' | relative_url }}">Hydra illustration showing the network growing over fifteen simulated days</a>
-  </video>
-</figure>
+{% include video.liquid
+  path="/assets/ai-world/hydra.mp4" width="1440" height="810"
+  title="Hydra illustration showing the network growing over fifteen simulated days"
+  class="img-fluid rounded" controls=true muted=true loop=true %}
 
 Sourcing can already work right now by scanning through keys online but it can get scarier when sourcing will become incredibly cheap the moment RSA is cracked (it's plausible that RSA is already [cracked by frontier labs internally](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)) so if RSA is cracked SSH breaks and then VMs that can be touched and accessed through SSH can be sourced as a node of compute.
 
