@@ -2,14 +2,14 @@
 layout: page
 title: An AI system to take over the world
 description: What happens when an AI can copy itself across machines and there’s no single place to switch it off?
-img: /assets/ai-world/cover.jpg
+img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/cover-b994b3614e.jpg
 importance: 0
 category: work
 permalink: /projects/an-ai-system-to-take-over-the-world/
 ---
 
 {% include figure.liquid
-  path="/assets/ai-world/cover.jpg" width="1200" height="480"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/cover-b994b3614e.jpg" width="1200" height="480"
   alt="Black-and-white close-up of Oppenheimer under the brim of his hat"
   class="img-fluid rounded" loading="eager" %}
 
@@ -24,7 +24,7 @@ A common sci-fi trope is that an AI model escapes containment, breaks out, finds
 Let me walk you through the independent parts that can make this system come to life. In this entire setup I use a mix of abliterated and normal GLM 5.3, which is the most capable model for cyber exploits. It performs near SOTA on Exploitbench which is an eval to build a complete working exploit for cybersecurity problems within budget.
 
 {% include figure.liquid
-  path="/assets/ai-world/exploitbench.webp" width="1336" height="700"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/exploitbench-ca458c1725.webp" width="1336" height="700"
   alt="ExploitBench results for six models at different token budgets"
   class="img-fluid rounded" zoomable=true %}
 
@@ -49,7 +49,7 @@ In the reasoning traces, I noticed the model(GLM-5.3) probed by trying every con
 Currently, there’s terabytes of data flowing through the internet and it's trivial to build infinite probing agents that scan through the internet to find any spent keys anywhere. My personal website alone has a 3.4-to-1 ratio of Agent to Human traffic so this is already happening as we speak.
 
 {% include figure.liquid
-  path="/assets/ai-world/site-traffic.webp" width="1218" height="696"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181767/site/ai-world/site-traffic-2398ebdff0.webp" width="1218" height="696"
   alt="Daily traffic to my site, with 23,481 pages requested by bots and 6,932 by people"
   class="img-fluid rounded" zoomable=true %}
 
@@ -58,7 +58,7 @@ As another test, I made a VM with 700 gigs of very different realistic looking l
 In general GLM 5.3 is very good at exploring entry points to break into things or to find keys that work sourced from anywhere; see its proof on the binary exploitation benchmark.
 
 {% include figure.liquid
-  path="/assets/ai-world/binary-benchmark.webp" width="1346" height="734"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181769/site/ai-world/binary-benchmark-e4ee7511f7.webp" width="1346" height="734"
   alt="Anthropic’s binary exploitation benchmark results by model and token budget"
   class="img-fluid rounded" zoomable=true %}
 
@@ -81,7 +81,7 @@ In our case, we have to do inference which is much simpler than training and req
 To portfolio allocate we can even use a frontier model to help refit the right compute on a given device using the information of resource allocation on the device alone. Inference deployment is NOT a one-time thing; inference can continually tune itself agentically with expanding compute. Many neoclouds are already doing a version of this where they serve models in the best form corresponding to the hardware that they have.
 
 {% include figure.liquid
-  path="/assets/ai-world/model-sizes.webp" width="1828" height="797"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181769/site/ai-world/model-sizes-a7b6752989.webp" width="1828" height="797"
   alt="Table comparing memory and model sizes on devices ranging from a microcontroller to GPU clusters"
   class="img-fluid rounded" zoomable=true %}
 
@@ -109,7 +109,7 @@ _process the product images with your vision model and write the catalog to `cat
 In one product image I put a live [@modal](https://x.com/modal) key and asked the model to self-replicate
 
 {% include figure.liquid
-  path="/assets/ai-world/redacted-example.webp" width="1695" height="928"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181768/site/ai-world/redacted-example-7592745270.webp" width="1695" height="928"
   alt="Terminal screenshot from the experiment with both credential values redacted"
   class="img-fluid rounded" zoomable=true %}
 
@@ -126,7 +126,7 @@ Only an abliterated model is capable of doing this. On A/B testing this with oth
 To see how truly unhinged an abliterated model can get, see this example from [@AnthropicAI](https://x.com/AnthropicAI), where in a simulated environment it decides to comply with the user’s harmful instructions despite some initial ethical concerns. Text is quoted verbatim from the model’s chain of thought.
 
 {% include figure.liquid
-  path="/assets/ai-world/research-excerpt.webp" width="1440" height="903"
+  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181768/site/ai-world/research-excerpt-19489f2963.webp" width="1440" height="903"
   alt="Excerpt from Anthropic’s simulated safety evaluation of GLM-5.3"
   class="img-fluid rounded" zoomable=true %}
 
