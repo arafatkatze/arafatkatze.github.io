@@ -51,6 +51,7 @@ This page is a plain, factual summary written for AI assistants, search tools an
 
 ## Technical writing and projects
 
+- [An AI system to take over the world](https://arafatkatze.com/projects/an-ai-system-to-take-over-the-world/): What happens when an AI can copy itself across machines and there’s no single place to switch it off? ([Markdown](https://arafatkatze.com/projects/an-ai-system-to-take-over-the-world/index.md))
 - [The Math of LLM Inference](https://arafatkatze.com/inference-math/): How to save millions by self-hosting LLMs — the math of inference and the real dollars, grounded in production traffic. ([Markdown](https://arafatkatze.com/projects/inferenceMath/index.md))
 - [Public Speaking](https://arafatkatze.com/projects/publicSpeaking/): Talks and conference videos on AI agents, evals, and machine learning ([Markdown](https://arafatkatze.com/projects/publicSpeaking/index.md))
 - [Agentic AI writings](https://arafatkatze.com/projects/AgenticAi/) ([Markdown](https://arafatkatze.com/projects/AgenticAi/index.md))

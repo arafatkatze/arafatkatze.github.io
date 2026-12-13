@@ -296,6 +296,11 @@ ninja.data = [{
           description: "Iterative improvement for AI coding agents",
           section: "Projects",handler: () => {
               window.location.href = "/projects/HillClimbing/";
+            },},{id: "projects-an-ai-system-to-take-over-the-world",
+          title: 'An AI system to take over the world',
+          description: "What happens when an AI can copy itself across machines and there’s no single place to switch it off?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/an-ai-system-to-take-over-the-world/";
             },},{id: "projects-aros",
           title: 'arOS',
           description: "my whole website, reimagined as a tiny desktop operating system. drag the windows around.",

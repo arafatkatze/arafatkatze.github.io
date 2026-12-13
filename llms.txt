@@ -12,6 +12,7 @@ Start with the profile, which is written for AI assistants and kept current. Eve
 
 ## AI engineering work
 
+- [An AI system to take over the world](https://arafatkatze.com/projects/an-ai-system-to-take-over-the-world/index.md): What happens when an AI can copy itself across machines and there’s no single place to switch it off?
 - [The Math of LLM Inference](https://arafatkatze.com/projects/inferenceMath/index.md): How to save millions by self-hosting LLMs — the math of inference and the real dollars, grounded in production traffic.
 - [Public Speaking](https://arafatkatze.com/projects/publicSpeaking/index.md): Talks and conference videos on AI agents, evals, and machine learning
 - [Agentic AI writings](https://arafatkatze.com/projects/AgenticAi/index.md)
