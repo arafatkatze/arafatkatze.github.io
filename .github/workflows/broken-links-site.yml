@@ -49,9 +49,21 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Check sitemap URLs and metadata
+        run: |
+          python3 -m http.server 4010 --directory _site --bind 127.0.0.1 >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --silent --fail --retry 5 --retry-connrefused http://127.0.0.1:4010/sitemap.xml -o /dev/null
+          python3 scripts/check-sitemap.py http://127.0.0.1:4010
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v2.0.2
         with:
           fail: true
-          # only check local links
-          args: --offline --remap 'https://arafatkatze.com(/?.*) file://${{ github.workspace }}/_site$1' --verbose --no-progress '_site/**/*.html'
+          # The book ships from a separate repository. Its live URL is checked above.
+          lycheeVersion: v0.24.2
+          args: >-
+            --offline --root-dir '${{ github.workspace }}/_site'
+            --remap '^https://arafatkatze\.com(/.*)$ file://${{ github.workspace }}/_site$1'
+            --exclude '^file://.*/_site/inference-math/$'
+            --verbose --no-progress '_site/**/*.html'

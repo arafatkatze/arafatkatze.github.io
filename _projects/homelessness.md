@@ -1,4 +1,5 @@
 ---
+seo_description: After losing my job, I gave up my apartment and traveled in search of a place I could call home.
 layout: page
 title: Priviledged Homelessness
 description:

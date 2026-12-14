@@ -4,6 +4,7 @@ title: An AI system to take over the world
 description: What happens when an AI can copy itself across machines and there’s no single place to switch it off?
 img: /assets/ai-world/hydra-card.jpg
 og_image: /assets/ai-world/hydra-cover.jpg
+published_on: "2026-12-12"
 importance: 0
 category: work
 permalink: /projects/an-ai-system-to-take-over-the-world/

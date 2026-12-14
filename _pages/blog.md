@@ -1,4 +1,5 @@
 ---
+seo_description: Personal essays by Ara Khan on relationships, travel, art, work and the ideas that shaped his life.
 layout: default
 permalink: /blog/
 title: Writing
@@ -24,25 +25,30 @@ pagination:
 </div>
 
 {% if page.pagination.enabled %}
-  {% assign postlist = paginator.posts %}
+{% assign postlist = paginator.posts %}
 {% else %}
-  {% assign postlist = site.posts %}
+{% assign postlist = site.posts %}
 {% endif %}
+
+<!-- prettier-ignore-start -->
 
 <div class="blog-card-grid">
   {% for post in postlist %}
 
-  {% assign mod = forloop.index0 | modulo: 5 %}
-  <a class="blog-card{% if mod == 0 %} blog-card-wide{% endif %}" href="{% if post.redirect == blank %}{{ post.url | relative_url }}{% elsif post.redirect contains '://' %}{{ post.redirect }}{% else %}{{ post.redirect | relative_url }}{% endif %}"{% if post.redirect contains '://' %} target="_blank"{% endif %}>
-    <div class="blog-card-inner">
-      <span class="blog-card-arrow">&#8599;</span>
-      <h3 class="blog-card-title">{{ post.title }}</h3>
-      <p class="blog-card-excerpt">{{ post.content | strip_html | truncatewords: 35 }}</p>
-    </div>
-  </a>
-
-  {% endfor %}
+{% assign mod = forloop.index0 | modulo: 5 %}
+<a class="blog-card{% if mod == 0 %} blog-card-wide{% endif %}" href="{% if post.redirect == blank %}{{ post.url | relative_url }}{% elsif post.redirect contains '://' %}{{ post.redirect }}{% else %}{{ post.redirect | relative_url }}{% endif %}"{% if post.redirect contains '://' %} target="_blank"{% endif %}>
+<div class="blog-card-inner">
+<span class="blog-card-arrow">&#8599;</span>
+<h3 class="blog-card-title">{{ post.title }}</h3>
+<p class="blog-card-excerpt">{{ post.content | strip_html | truncatewords: 35 }}</p>
 </div>
+</a>
+
+{% endfor %}
+
+</div>
+
+<!-- prettier-ignore-end -->
 
 {% if page.pagination.enabled %}
 {% include pagination.liquid %}

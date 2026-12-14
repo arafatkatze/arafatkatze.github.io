@@ -1,4 +1,5 @@
 ---
+seo_description: How I used mathematics to match readers of BookBear Express for an in-person matchmaking event.
 layout: page
 title: Mathematics of Love
 description:

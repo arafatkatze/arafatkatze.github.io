@@ -2742,6 +2742,73 @@ html[data-theme="dark"] .about-content {
   }
 }
 
+.featured-essay {
+  display: grid;
+  grid-template-columns: clamp(6rem, 23%, 12rem) 1fr auto;
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  align-items: center;
+  border-block: 1px solid var(--global-divider-color);
+  padding-block: 1rem;
+  margin-block: 1rem 1.75rem;
+  color: var(--global-theme-color);
+
+  img {
+    width: 100%;
+    height: 7.5rem;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  div > span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  h2 {
+    margin: 0.2rem 0 0.35rem;
+    color: var(--global-text-color);
+    font:
+      600 clamp(1.25rem, 3vw, 1.65rem) / 1.15 "Fraunces",
+      Georgia,
+      serif;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    color: var(--global-text-color-light);
+    line-height: 1.4;
+  }
+
+  > span {
+    font-size: 1.5rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+
+    h2 {
+      color: var(--global-theme-color);
+    }
+  }
+
+  @media (max-width: 575px) {
+    grid-template-columns: 5.5rem 1fr;
+
+    img {
+      height: 5.5rem;
+    }
+
+    p,
+    > span {
+      display: none;
+    }
+  }
+}
+
 // Bento Grid (chester.how-style front page tiles)
 .bento-grid {
   display: grid;

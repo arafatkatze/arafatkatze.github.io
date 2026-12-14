@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Agentic AI writings
-description:
+description: Essays and short posts on coding agents, self-hosted inference, model evaluation and AI safety.
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1768156022/GyuuViCXwAAsGci_e6ldvd.jpg
 importance: 3
 category: work
@@ -74,6 +74,15 @@ _styles: |
 ---
 
 I love getting to share counterintuitive ideas about building agentic AI with other people, and I mostly stick to Twitter when I write about it. Here's a small collection of my writings, but you can find a lot more if you [follow me on Twitter](https://x.com/arafatkatze).
+
+<section markdown="1">
+<time datetime="2026-12-12">December 12, 2026</time>
+
+## [An AI system to take over the world](/projects/an-ai-system-to-take-over-the-world/)
+
+What happens when an AI can copy itself across machines and there’s no single place to switch it off?
+
+</section>
 
 <section markdown="1">
 <time datetime="2026-08-04">August 4, 2026</time>
