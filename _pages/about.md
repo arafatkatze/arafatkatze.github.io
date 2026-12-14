@@ -3,6 +3,7 @@ layout: about
 title: About
 permalink: /
 subtitle:
+featured_essay: /projects/an-ai-system-to-take-over-the-world/
 
 profile:
   align: right
@@ -21,7 +22,7 @@ bento_tiles:
   # Row 1: wide text + travel + arOS desktop
   - title: To My Future Son
     label: Writing · Philosophy
-    link: /philosophy/2026/01/21/son
+    link: /philosophy/2026/01/21/son.html
     image: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_900/v1769234582/IMG_3229_1_k3ykmq.png
     excerpt: "I imagine myself sitting on a chair, working. You come running towards me, curve your tiny hand around my right hand..."
     type: card
@@ -44,7 +45,7 @@ bento_tiles:
   # Row 2: art + book + open health (wide)
   - title: Art
     label: Writing · Philosophy
-    link: /philosophy/2026/06/19/art
+    link: /philosophy/2026/06/19/art.html
     image: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_900/v1772417818/site/art/7.jpg
     type: image
 
@@ -86,7 +87,7 @@ bento_tiles:
 
   - title: Skiing
     label: Writing · Philosophy
-    link: /philosophy/2026/06/19/skiing
+    link: /philosophy/2026/06/19/skiing.html
     image: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto,c_limit,w_900/v1772417810/site/skiing/11.jpg
     type: image
 
@@ -100,7 +101,7 @@ bento_tiles:
 
   - title: On Looking Inwards
     label: Writing · Philosophy
-    link: /philosophy/2024/05/06/inwards
+    link: /philosophy/2024/05/06/inwards.html
     type: text
     excerpt: "I have been looking outwards for too long. It's time to look inwards."
     bg: warm
@@ -125,7 +126,7 @@ bento_tiles:
   # Row 6: messages + the stranger + reading map
   - title: Messages to 24 People I Know
     label: Writing · Letters
-    link: /philosophy/2025/03/05/messages-to-24-people
+    link: /philosophy/2025/03/05/messages-to-24-people.html
     type: text
     excerpt: "24 honest, unfiltered messages to people who shaped my life. Some will never read theirs."
     span: wide

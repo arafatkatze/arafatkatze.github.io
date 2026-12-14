@@ -3,6 +3,7 @@ layout: page
 title: An AI system to take over the world
 description: What happens when an AI can copy itself across machines and there’s no single place to switch it off?
 img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/cover-b994b3614e.jpg
+published_on: "2026-12-12"
 importance: 0
 category: work
 permalink: /projects/an-ai-system-to-take-over-the-world/

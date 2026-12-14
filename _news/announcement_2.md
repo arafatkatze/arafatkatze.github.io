@@ -1,4 +1,5 @@
 ---
+seo_description: Ara Khan joins Cline to work on AI agents for programming.
 layout: post
 title: I have joined Cline
 date: 2025-04-20 16:11:00-0400

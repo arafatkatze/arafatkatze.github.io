@@ -2,7 +2,7 @@
 layout: default
 title: Projects
 permalink: /projects/
-description: Some of my favourite life stories and photos
+description: Explore Ara Khan’s work on AI coding agents, model evaluation and inference costs, alongside interactive art, data visualizations and talks.
 nav: true
 nav_order: 3
 display_categories: [work, art]

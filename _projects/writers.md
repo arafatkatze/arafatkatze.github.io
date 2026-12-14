@@ -1,4 +1,5 @@
 ---
+seo_description: A personal essay on whose advice I trust online and how the pressure to publish shapes what creators say.
 layout: page
 title: But you are just a "content creator"
 description:

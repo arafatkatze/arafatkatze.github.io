@@ -1,4 +1,5 @@
 ---
+seo_description: Six people, one white T-shirt and a growing collection of hand-painted drawings. The story behind Ara Khan’s White Shirt Project.
 layout: page
 title: White Shirt Project
 description:

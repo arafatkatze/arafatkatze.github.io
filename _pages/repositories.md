@@ -1,4 +1,5 @@
 ---
+seo_description: Browse Ara Khan’s open-source projects on GitHub and see his recent contributions.
 layout: page
 permalink: /repositories/
 title: Opensource
