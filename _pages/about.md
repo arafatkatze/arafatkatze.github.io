@@ -3,7 +3,6 @@ layout: about
 title: About
 permalink: /
 subtitle:
-featured_essay: /projects/an-ai-system-to-take-over-the-world/
 
 profile:
   align: right
