@@ -11,7 +11,7 @@ Source: https://arafatkatze.com. Profile: https://arafatkatze.com/ai.md. Index: 
 - Category: work
 - Canonical page: https://arafatkatze.com/projects/an-ai-system-to-take-over-the-world/
 
-![Black-and-white close-up of Oppenheimer under the brim of his hat](https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/cover-b994b3614e.jpg)
+![Hydra diagram showing 400 network nodes on day 15 of the simulation](https://arafatkatze.com/assets/ai-world/hydra-cover.jpg)
 
 _Originally published on [X](https://x.com/arafatkatze/status/2131821201521873190) on December 12, 2026._
 
