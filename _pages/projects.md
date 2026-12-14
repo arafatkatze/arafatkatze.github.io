@@ -23,21 +23,7 @@ display_categories: [work, art]
     <h2 class="project-category-title">{{ category | capitalize }}</h2>
     <div class="project-card-grid">
       {% for project in cat_projects %}
-      <a class="project-card" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-        {% if project.img %}
-        <div class="project-card-img">
-          <img src="{{ project.img | relative_url }}" alt="{{ project.title }}" loading="lazy" />
-        </div>
-        {% endif %}
-        <div class="project-card-inner">
-          <span class="project-card-label">Projects &middot; {{ project.category | capitalize }}</span>
-          <span class="blog-card-arrow">&#8599;</span>
-          <h3 class="project-card-title">{{ project.title }}</h3>
-          {% if project.description and project.description != "" %}
-            <p class="project-card-description">{{ project.description }}</p>
-          {% endif %}
-        </div>
-      </a>
+        {% include project-card.liquid project=project %}
       {% endfor %}
     </div>
   </section>
