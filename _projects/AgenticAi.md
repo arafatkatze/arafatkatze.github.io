@@ -37,10 +37,39 @@ _styles: |
     text-wrap: balance;
     scroll-margin-top: 8rem;
   }
-  .post.prose blockquote.twitter-tweet {
-    margin: 1rem 0 0;
-    font-size: 1rem;
+  .post.prose .jekyll-twitter-plugin {
+    position: relative;
+    margin-top: 1rem;
+  }
+  .post.prose .jekyll-twitter-plugin blockquote {
+    margin: 0;
+    padding: 1rem;
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.875rem;
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
+  }
+  .post.prose .jekyll-twitter-plugin blockquote p {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .post.prose .tweet-pending {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .post.prose .twitter-tweet {
+    margin: 0 !important;
+  }
+  /* The site-wide theme animation would also animate iframe heights from zero. */
+  .post.prose .jekyll-twitter-plugin * {
+    transition: none !important;
+  }
+  .post.prose .twitter-tweet iframe {
+    color-scheme: normal;
+    border-radius: 0.75rem;
   }
 ---
 
@@ -53,7 +82,7 @@ I love getting to share counterintuitive ideas about building agentic AI with ot
 
 A mini book on self-hosting inference, covering the practical details of running your own inference stack.
 
-{% twitter https://x.com/arafatkatze/status/2084668541270397223 %}
+{% twitter https://x.com/arafatkatze/status/2084668541270397223 omit_script=true %}
 
 </section>
 
@@ -64,7 +93,7 @@ A mini book on self-hosting inference, covering the practical details of running
 
 A striking example of recursive self improvement in action: an agent improving its own harness to boost its performance and cut its run cost.
 
-{% twitter https://x.com/cline/status/2082544250148057240 %}
+{% twitter https://x.com/cline/status/2082544250148057240 omit_script=true %}
 
 </section>
 
@@ -75,7 +104,7 @@ A striking example of recursive self improvement in action: an agent improving i
 
 Many of us are just lurking through the internet and not sharing, thinking our ideas are not worth sharing, and this post explains why sharing ideas is critical not just for yourself but for the world.
 
-{% twitter https://x.com/arafatkatze/status/2003526045069386145 %}
+{% twitter https://x.com/arafatkatze/status/2003526045069386145 omit_script=true %}
 
 </section>
 
@@ -86,7 +115,7 @@ Many of us are just lurking through the internet and not sharing, thinking our i
 
 This post is about how open source model labs like MiniMax are actually doing extraordinary work with smaller models, which are just as good as the larger ones.
 
-{% twitter https://x.com/arafatkatze/status/2003367582896914686 %}
+{% twitter https://x.com/arafatkatze/status/2003367582896914686 omit_script=true %}
 
 </section>
 
@@ -97,7 +126,7 @@ This post is about how open source model labs like MiniMax are actually doing ex
 
 Agentic search is a very difficult unsolved problem and has historically had all different kinds of strategies. The most common ones are grep and vector search, but each has its pitfalls. It's still unclear to me what the actual answers are here.
 
-{% twitter https://x.com/arafatkatze/status/1988524692832235899 %}
+{% twitter https://x.com/arafatkatze/status/1988524692832235899 omit_script=true %}
 
 </section>
 
@@ -108,6 +137,8 @@ Agentic search is a very difficult unsolved problem and has historically had all
 
 This thread is about some seductive ideas that sound very smart but are actually a massive waste of time when building agentic AI. You can read through a large discussion that happened on Twitter about this.
 
-{% twitter https://x.com/arafatkatze/status/1957850152909119955 %}
+{% twitter https://x.com/arafatkatze/status/1957850152909119955 omit_script=true %}
 
 </section>
+
+<script defer src="{{ '/assets/js/themed-tweets.js' | relative_url | bust_file_cache }}"></script>

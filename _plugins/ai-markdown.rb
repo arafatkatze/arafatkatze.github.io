@@ -50,7 +50,7 @@ module AiMarkdown
       title = attr(tag, "title") || "Video"
       path ? "[Video: #{title}](#{path.sub('youtube.com/embed/', 'youtube.com/watch?v=')})" : ""
     end
-    text.gsub!(/\{%\s*twitter\s+(\S+)\s*%\}/) { "[Post on X](#{Regexp.last_match(1)})" }
+    text.gsub!(/\{%\s*twitter\s+(\S+)(?:\s+\w+=\S+)*\s*%\}/) { "[Post on X](#{Regexp.last_match(1)})" }
     # Keep site links written as {{ '/path/' | relative_url }} instead of
     # stripping them to an empty "()" target.
     text.gsub!(/\{\{-?\s*["']([^"']+)["']\s*\|\s*(?:relative|absolute)_url\s*-?\}\}/) do
