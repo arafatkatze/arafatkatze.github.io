@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every URL in sitemap.xml is indexable.
+"""Check both sitemaps and the metadata served at each URL.
 
 Each URL must answer 200 without a redirect, carry no noindex (meta robots or
 X-Robots-Tag), no meta refresh, and a canonical that points at itself.
@@ -7,21 +7,24 @@ X-Robots-Tag), no meta refresh, and a canonical that points at itself.
     python3 scripts/check-sitemap.py https://arafatkatze.com
     python3 scripts/check-sitemap.py http://localhost:4010   # serving _site
 
-For a local base URL the sitemap's https://arafatkatze.com prefix is swapped
-for the base, so the same check runs against a local build.
+Local builds serve the main sitemap. Projects published from separate
+repositories are always checked at their public URLs.
 """
+import html
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
+from xml.etree import ElementTree
 from concurrent.futures import ThreadPoolExecutor
 
 SITE = "https://arafatkatze.com"
 base = (sys.argv[1] if len(sys.argv) > 1 else SITE).rstrip("/")
 # Cloudflare caches HTML for up to ~2 hours; a fresh query string per run
 # skips it.
-bust = "" if base != SITE else f"?v=check{int(time.time())}"
+bust = f"?v=check{int(time.time())}"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -33,7 +36,7 @@ opener = urllib.request.build_opener(NoRedirect)
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "sitemap-check"})
+    req = urllib.request.Request(url, headers={"User-Agent": "AraSiteCheckBot/2.0 (sitemap verification)"})
     try:
         with opener.open(req, timeout=30) as r:
             return r.status, r.headers, r.read().decode("utf-8", "replace")
@@ -47,29 +50,47 @@ def attr(tag, name):
 
 
 def check(loc):
-    url = base + loc[len(SITE):] if loc.startswith(SITE) else loc
+    url = loc if loc in external else base + loc[len(SITE):]
     status, headers, body = fetch(url + bust)
     problems = []
+    if not body.strip():
+        problems.append("empty response")
     if status != 200:
         problems.append(f"status {status} {headers.get('Location', '')}".strip())
     if "noindex" in (headers.get("X-Robots-Tag") or "").lower():
         problems.append("X-Robots-Tag noindex")
     if loc.endswith((".html", "/")) or "." not in loc.rsplit("/", 1)[-1]:
+        descriptions = []
         for tag in re.findall(r"<meta\b[^>]*>", body, re.I):
+            if attr(tag, "name").lower() == "description":
+                descriptions.append(html.unescape(attr(tag, "content")).strip())
             if attr(tag, "name").lower() in ("robots", "googlebot") and "noindex" in attr(tag, "content").lower():
                 problems.append("meta noindex")
             if attr(tag, "http-equiv").lower() == "refresh":
                 problems.append("meta refresh")
         canon = [attr(t, "href") for t in re.findall(r"<link\b[^>]*>", body, re.I) if attr(t, "rel").lower() == "canonical"]
-        if status == 200 and canon and canon[0] != loc:
-            problems.append(f"canonical {canon[0]}")
+        if canon != [loc]:
+            problems.append(f"expected one self-canonical, found {canon}")
+        if len(descriptions) != 1 or not descriptions[0]:
+            problems.append("expected one nonempty description")
     return loc, problems
 
 
-status, _, xml = fetch(base + "/sitemap.xml" + bust)
-locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-if status != 200 or not locs:
-    sys.exit(f"could not read sitemap at {base}/sitemap.xml (status {status})")
+def sitemap(name):
+    status, _, xml = fetch(f"{base}/{name}{bust}")
+    if status != 200:
+        sys.exit(f"could not read {name} (status {status})")
+    locs = [node.text for node in ElementTree.fromstring(xml).findall(".//{*}loc")]
+    if not locs or any(not loc or not loc.startswith(SITE + "/") for loc in locs):
+        sys.exit(f"empty sitemap or unexpected URL in {name}")
+    return locs
+
+
+external = sitemap("sitemap-projects.xml")
+locs = sitemap("sitemap.xml") + external
+duplicates = [url for url, count in Counter(locs).items() if count > 1]
+if duplicates:
+    sys.exit(f"duplicate sitemap URLs: {duplicates}")
 
 with ThreadPoolExecutor(8) as pool:
     results = list(pool.map(check, locs))

@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "Some of my favourite life stories and photos",
+          description: "Explore Ara Khan’s work on AI coding agents, model evaluation and inference costs, alongside interactive art, data visualizations and talks.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -283,7 +283,7 @@ ninja.data = [{
               window.location.href = "/news/announcement_2.html";
             },},{id: "projects-agentic-ai-writings",
           title: 'Agentic AI writings',
-          description: "",
+          description: "Essays and short posts on coding agents, self-hosted inference, model evaluation and AI safety.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/AgenticAi/";
             },},{id: "projects-cline-39-s-analog-art",
@@ -381,9 +381,9 @@ ninja.data = [{
           description: "iPhone LiDAR → interactive photoreal 3D room, LiteReality-style",
           section: "Projects",handler: () => {
               window.location.href = "/projects/roomLidar/";
-            },},{id: "projects-ruby-tensorflow",
-          title: 'Ruby TensorFlow',
-          description: "Porting TensorFlow to Ruby with the tensorflow.rb gem — the Ruby API, how Google Protobuf drives the graph internals, and Inception-v3 image recognition in Ruby.",
+            },},{id: "projects-using-tensorflow-in-ruby-with-tensorflow-rb",
+          title: 'Using TensorFlow in Ruby with tensorflow.rb',
+          description: "See how I used the tensorflow.rb gem to add tensors, build graphs with Protocol Buffers and classify images with Inception-v3 in Ruby.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/rubyTensorflow/";
             },},{id: "projects-but-you-are-just-a-quot-content-creator-quot",

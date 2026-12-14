@@ -1,11 +1,19 @@
 # Agentic AI writings
 
+> Essays and short posts on coding agents, self-hosted inference, model evaluation and AI safety.
+
 - Author: Ara Khan (Arafat Khan, @arafatkatze)
 - Type: Project
 - Category: work
 - Canonical page: https://arafatkatze.com/projects/AgenticAi/
 
 I love getting to share counterintuitive ideas about building agentic AI with other people, and I mostly stick to Twitter when I write about it. Here's a small collection of my writings, but you can find a lot more if you [follow me on Twitter](https://x.com/arafatkatze).
+
+<time datetime="2026-12-12">December 12, 2026</time>
+
+## [An AI system to take over the world](/projects/an-ai-system-to-take-over-the-world/)
+
+What happens when an AI can copy itself across machines and there’s no single place to switch it off?
 
 <time datetime="2026-08-04">August 4, 2026</time>
 

@@ -1,27 +1,29 @@
-# Ruby TensorFlow
+# Using TensorFlow in Ruby with tensorflow.rb
 
-> Porting TensorFlow to Ruby with the tensorflow.rb gem — the Ruby API, how Google Protobuf drives the graph internals, and Inception-v3 image recognition in Ruby.
+> See how I used the tensorflow.rb gem to add tensors, build graphs with Protocol Buffers and classify images with Inception-v3 in Ruby.
 
 - Author: Ara Khan (Arafat Khan, @arafatkatze)
 - Type: Project
 - Category: work
 - Canonical page: https://arafatkatze.com/projects/rubyTensorflow/
 
-Back in 2016 I spent a good chunk of my time porting TensorFlow to Ruby with the [tensorflow.rb](https://github.com/somaticio/tensorflow.rb) gem. I wrote three separate blog posts about it back then — an introduction to the Ruby API, a developer deep-dive into how Google Protobuf drives the graph internals, and a hands-on image recognition tutorial. This project stitches all three together into one, so the whole story lives in a single place.
+## TensorFlow vs Ruby — how do they fit together?
+
+Ruby is the language I wrote my program in. TensorFlow did the math. When I worked on [tensorflow.rb](https://github.com/somaticio/tensorflow.rb) in 2016, I wanted to build a computation graph in Ruby and let TensorFlow run it. The gem connected my Ruby code to TensorFlow’s native library. I could add two tensors or classify an image without writing Python.
+
+I originally wrote three posts about the port. I’ve collected them here, with the graph and session API as it worked in 2016.
+
+- [Add two tensors in Ruby](#creating-and-running-the-graph-in-ruby)
+- [See how Protocol Buffers describe the graph](#graphdef)
+- [Classify images with Inception-v3](#part-3--image-recognition-in-ruby-tensorflow)
 
 ## Part 1 — Introducing the TensorFlow Ruby API
 
-TensorFlow is an extraordinary open source software library for numerical computation using data flow graphs. It was originally developed by researchers and engineers working on the Google Brain Team within Google's Machine Intelligence research organisation for the purpose of conducting machine learning and deep neural networks research, but the system is general enough to be applicable in a wide variety of other domains as well.
-
-TensorFlow comes with an easy to use Python interface and a C++ interface to build and execute your computational graphs. However, TensorFlow was available only in Python, and due to the strong interest from the Ruby community, I took an interest in porting it. I started working on the Ruby API with support from Somatic.io and the SciRuby foundation and came across some cool things that I would like to share with you. At the time I was a student at the Indian Institute of Technology, Kharagpur. I was extremely fascinated with open source and machine learning and decided to take on this project for fun.
-
-### The project
-
-I developed a simple gem, `tensorflow.rb`, and started with making use of SWIG. I tried countless different wrapper gems and different ideas in many permutations and combinations to finally come up with something that works. I'll start with a few introductory examples to give people an idea about what is possible currently, and soon enough it would be easy for users to make extensive use of TensorFlow to accomplish extraordinary tasks such as image recognition or basic neural networks and much more.
+I started with SWIG and tried several wrappers before settling on the approach used in the gem. Here’s what calling it from Ruby looked like.
 
 ### Creating and running the graph in Ruby
 
-Here is a small example that adds two tensors. This program prints the output `[[6.0, 5.5], [57.0, 7.4]]`, which is the result of adding two tensors. The simplest explanation for this is:
+This first example adds two tensors element by element. The result is `[[6.0, 5.5], [57.0, 7.4]]`.
 
 ```ruby
 graph = Tensorflow::Graph.new
