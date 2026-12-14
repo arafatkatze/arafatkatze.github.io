@@ -2,7 +2,8 @@
 layout: page
 title: An AI system to take over the world
 description: What happens when an AI can copy itself across machines and there’s no single place to switch it off?
-img: https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/cover-b994b3614e.jpg
+img: /assets/ai-world/hydra-card.jpg
+og_image: /assets/ai-world/hydra-cover.jpg
 published_on: "2026-12-12"
 importance: 0
 category: work
@@ -10,9 +11,9 @@ permalink: /projects/an-ai-system-to-take-over-the-world/
 ---
 
 {% include figure.liquid
-  path="https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1797181766/site/ai-world/cover-b994b3614e.jpg" width="1200" height="480"
-  alt="Black-and-white close-up of Oppenheimer under the brim of his hat"
-  class="img-fluid rounded" loading="eager" %}
+  path="/assets/ai-world/hydra-cover.jpg" width="1200" height="630"
+  alt="Hydra diagram showing 400 network nodes on day 15 of the simulation"
+  class="img-fluid rounded" loading="eager" zoomable=true %}
 
 _Originally published on [X](https://x.com/arafatkatze/status/2131821201521873190) on December 12, 2026._
 
