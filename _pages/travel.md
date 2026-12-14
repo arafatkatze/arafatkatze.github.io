@@ -1,4 +1,5 @@
 ---
+seo_description: Explore Ara Khan’s travels on an interactive globe and trace his journeys by date.
 layout: page
 title: Travel
 permalink: /travel/

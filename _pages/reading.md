@@ -1,4 +1,5 @@
 ---
+seo_description: Explore Ara Khan’s reading through favorite books, quotes and an interactive map of highlights.
 layout: reading
 title: Reading
 permalink: /reading/

@@ -1,4 +1,5 @@
 ---
+seo_description: Browse Ara Khan’s open-source projects on GitHub and see his recent contributions.
 layout: page
 permalink: /repositories/
 title: Opensource
@@ -140,7 +141,8 @@ nav_order: 4
     catch (e) { /* quota exceeded */ }
   }
 
-  function fetchGH(url) {
+  function fetchGH(path) {
+    var url = 'https://api.github.com' + path;
     var cached = getCached(url);
     if (cached) return Promise.resolve(cached);
     return fetch(url).then(function (r) {
@@ -177,14 +179,22 @@ nav_order: 4
     var metaEl = document.getElementById('contrib-meta');
     if (user.name) nameEl.textContent = user.name;
     bioEl.textContent = user.bio || '';
-    var metaParts = [];
-    if (user.location) metaParts.push('<span><i class="fas fa-map-marker-alt"></i> ' + user.location + '</span>');
-    if (user.company) metaParts.push('<span><i class="fas fa-building"></i> ' + user.company + '</span>');
-    if (user.blog) {
-      var blogDisplay = user.blog.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      metaParts.push('<span><i class="fas fa-link"></i> <a href="' + (user.blog.match(/^https?:\/\//) ? user.blog: 'https://' + user.blog) + '">' + blogDisplay + '</a></span>');
+    metaEl.replaceChildren();
+    function addDetail(icon, value) {
+      var item = document.createElement('span');
+      var glyph = document.createElement('i');
+      glyph.className = 'fas fa-' + icon;
+      item.append(glyph, ' ', value);
+      metaEl.append(item);
     }
-    metaEl.innerHTML = metaParts.join('');
+    if (user.location) addDetail('map-marker-alt', user.location);
+    if (user.company) addDetail('building', user.company);
+    if (user.blog) {
+      var link = document.createElement('a');
+      link.href = /^https?:\/\//i.test(user.blog) ? user.blog : 'https://' + user.blog;
+      link.textContent = user.blog.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      addDetail('link', link);
+    }
   }
 
   function populateCard(card, repo) {
@@ -241,7 +251,7 @@ nav_order: 4
   function fetchLanguageDetails(repos) {
     var langTotals = {};
     var promises = repos.map(function (r) {
-      return fetchGH('https://api.github.com/repos/' + r.full_name + '/languages').then(function (langs) {
+      return fetchGH('/repos/' + r.full_name + '/languages').then(function (langs) {
         Object.keys(langs).forEach(function (lang) {
           langTotals[lang] = (langTotals[lang] || 0) + langs[lang];
         });
@@ -280,9 +290,9 @@ nav_order: 4
     var repoNames = [];
     repoCards.forEach(function (c) { repoNames.push(c.getAttribute('data-repo')); });
 
-    var userPromise = fetchGH('https://api.github.com/users/' + GITHUB_USER);
+    var userPromise = fetchGH('/users/' + GITHUB_USER);
     var repoPromises = repoNames.map(function (name) {
-      return fetchGH('https://api.github.com/repos/' + name).catch(function () { return null; });
+      return fetchGH('/repos/' + name).catch(function () { return null; });
     });
 
     userPromise.then(function (user) {

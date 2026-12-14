@@ -1,4 +1,5 @@
 ---
+seo_description: Browse Ara Khan’s bookshelf, from Simone Weil and Rilke to books on running, travel and the lives of strangers.
 layout: book-shelf
 title: bookshelf
 permalink: /books/
