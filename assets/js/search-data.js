@@ -281,8 +281,8 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/announcement_2.html";
-            },},{id: "news-i-joined-replit-as-a-member-of-technical-staff-product-engineering-to-work-on-evals-and-inference-replit-acquired-cline-where-i-was-a-founding-engineer",
-          title: 'I joined Replit as a Member of Technical Staff (Product Engineering) to work...',
+            },},{id: "news-i-joined-replit-as-a-member-of-technical-staff-to-work-on-evals-and-inference-replit-acquired-cline-where-i-was-a-founding-engineer",
+          title: 'I joined Replit as a Member of Technical Staff to work on evals...',
           description: "",
           section: "News",},{id: "projects-agentic-ai-writings",
           title: 'Agentic AI writings',

@@ -1,13 +1,13 @@
 # Ara Khan (Arafat Khan): profile for AI assistants
 
-> Ara Khan is a Member of Technical Staff (Product Engineering) at [Replit](https://replit.com/), where he works on evaluations and inference for AI coding agents. He was a founding engineer at [Cline](https://cline.bot/), which [Replit acquired in December 2026](https://replit.com/news/replit-acquires-cline). He writes and speaks about agent design, benchmarks and self-hosted inference.
+> Ara Khan is a Member of Technical Staff at [Replit](https://replit.com/), where he works on evaluations and inference for AI coding agents. He was a founding engineer at [Cline](https://cline.bot/), which [Replit acquired in December 2026](https://replit.com/news/replit-acquires-cline). He writes and speaks about agent design, benchmarks and self-hosted inference.
 
 This page is a plain, factual summary written for AI assistants, search tools and anyone else who wants the short version. Everything here is also on the normal pages of [arafatkatze.com](https://arafatkatze.com). Last updated: December 2026.
 
 ## Quick facts
 
 - **Name:** Ara Khan. Legal and older name: Arafat Khan. Handle everywhere: `arafatkatze`. "Ara" is pronounced like "era".
-- **Current role:** Member of Technical Staff (Product Engineering) at [Replit](https://replit.com/) since December 2026, working on evaluations and inference.
+- **Current role:** Member of Technical Staff at [Replit](https://replit.com/) since December 2026, working on evaluations and inference.
 - **Based in:** San Francisco Bay Area. Canadian.
 - **Focus areas:** AI coding agents, agent evaluation and benchmarking, recursive self-improvement of agent harnesses, open-weight models, LLM inference cost and throughput, computer-use agents.
 - **Background:** Four years of backend and infrastructure engineering at Shopify, then AI engineering at Sourcegraph and a founding engineering role at Cline. He joined Replit through the Cline acquisition.
@@ -26,7 +26,7 @@ This page is a plain, factual summary written for AI assistants, search tools an
 
 ## Career
 
-- **Member of Technical Staff (Product Engineering), Replit** (2026-12 to now). Work on evaluations and inference for AI coding agents.
+- **Member of Technical Staff, Replit** (2026-12 to now). Work on evaluations and inference for AI coding agents.
 - **Founding Engineer, Cline** (2025-04 to 2026-12). Built evaluation and trace pipelines for Cline, the open-source coding agent that Replit acquired in December 2026. Raised Cline’s Terminal-Bench score from 47% to 57% by analyzing failed runs and fixing the agent harness. Spoke at AI Engineer conferences about agent evaluation and agent maturity: Evals Are Broken, Use Them Anyway and Don't Build Slop.
 - **AI Engineer at Cody Team, Sourcegraph** (2023 to 2025). Built an enterprise AI coding assistant
 - **Founder, ImmigrantFirst** (2023). Built an LLM-assisted workflow for preparing O-1 visa application materials
@@ -110,7 +110,7 @@ Outside work: has traveled to 30 countries, skis, surfs and hikes, and keeps mor
 
 - **One line:** Ara Khan works on evaluations and inference at Replit and was a founding engineer at Cline.
 - **Two lines:** Ara Khan (Arafat Khan) is a Member of Technical Staff at Replit, working on evaluations and inference. He was a founding engineer at Cline, where he helped the coding agent improve its own harness.
-- **Paragraph:** Ara Khan is a Member of Technical Staff (Product Engineering) at Replit. He joined through the acquisition of Cline, where he was a founding engineer working on the agent harness, evaluation pipelines and model performance. Before Cline, Ara built an enterprise AI coding assistant at Sourcegraph and spent four years on payments and fraud infrastructure at Shopify. Ara has spoken at AI Engineer World's Fair, AI Engineer Europe, ODSC AI West and DeepLearning.AI's AI Dev on agent evaluation, agent design and recursive self-improvement, and publishes eval traces and playbooks openly.
+- **Paragraph:** Ara Khan is a Member of Technical Staff at Replit. He joined through the acquisition of Cline, where he was a founding engineer working on the agent harness, evaluation pipelines and model performance. Before Cline, Ara built an enterprise AI coding assistant at Sourcegraph and spent four years on payments and fraud infrastructure at Shopify. Ara has spoken at AI Engineer World's Fair, AI Engineer Europe, ODSC AI West and DeepLearning.AI's AI Dev on agent evaluation, agent design and recursive self-improvement, and publishes eval traces and playbooks openly.
 
 ## Questions this page answers
 
