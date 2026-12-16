@@ -3,7 +3,7 @@
     "name": "Arafat Khan",
     "email": "arafat.da.khan@gmail.com",
     "url": "https://arafatkatze.com/",
-    "summary": "Founding engineer at Cline, an open-source AI coding agent, and a speaker at AI Engineer World's Fair. I build production AI systems from agent harnesses and evals to infrastructure.",
+    "summary": "I’m a Member of Technical Staff (Product Engineering) at Replit, working on evaluations and inference for AI coding agents. I joined Replit through its acquisition of Cline, where I was a founding engineer.",
     "location": {
       "region": "Canada"
     },
@@ -17,13 +17,22 @@
   },
   "work": [
     {
+      "name": "Replit",
+      "position": "Member of Technical Staff (Product Engineering)",
+      "url": "https://replit.com/",
+      "startDate": "2026-12",
+      "endDate": "",
+      "highlights": ["Work on evaluations and inference for AI coding agents."]
+    },
+    {
       "name": "Cline",
       "position": "Founding Engineer",
       "url": "https://cline.bot",
-      "startDate": "2025",
-      "endDate": "",
+      "startDate": "2025-04",
+      "endDate": "2026-12",
       "highlights": [
-        "Founding engineer on Cline, an open-source AI coding agent.",
+        "Built evaluation and trace pipelines for Cline, the open-source coding agent that Replit acquired in December 2026.",
+        "Raised Cline’s Terminal-Bench score from 47% to 57% by analyzing failed runs and fixing the agent harness.",
         "Spoke at AI Engineer conferences about agent evaluation and agent maturity: <a href=\"https://www.youtube.com/watch?v=QuuIywMG4s8\" target=\"_blank\" rel=\"noopener noreferrer\">Evals Are Broken, Use Them Anyway</a> and <a href=\"https://www.youtube.com/watch?v=yUmS-F9IX90\" target=\"_blank\" rel=\"noopener noreferrer\">Don't Build Slop</a>."
       ]
     },
@@ -31,7 +40,7 @@
       "name": "Sourcegraph",
       "position": "AI Engineer at Cody Team",
       "url": "https://sourcegraph.com/",
-      "startDate": "2024",
+      "startDate": "2023",
       "endDate": "2025",
       "highlights": ["Built an enterprise AI coding assistant"]
     },

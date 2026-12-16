@@ -19,8 +19,8 @@
         "url": "{{ site.url }}/",
         "image": "https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1772992166/profile_photo_fvaxo9.png",
         "description": {{ resume.basics.summary | jsonify }},
-        "jobTitle": "Founding Engineer",
-        "worksFor": { "@type": "Organization", "name": "Cline", "url": "https://cline.bot" },
+        "jobTitle": {{ resume.work.first.position | jsonify }},
+        "worksFor": { "@type": "Organization", "name": {{ resume.work.first.name | jsonify }}, "url": {{ resume.work.first.url | jsonify }} },
         "alumniOf": [
           { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Kharagpur", "url": "https://www.iitkgp.ac.in/" }
         ],
