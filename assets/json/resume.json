@@ -22,7 +22,7 @@
       "url": "https://replit.com/",
       "startDate": "2026-12",
       "endDate": "",
-      "highlights": ["Work on evaluations and inference for AI coding agents."]
+      "highlights": ["Evaluate AI coding agents and work on model inference."]
     },
     {
       "name": "Cline",
@@ -31,8 +31,11 @@
       "startDate": "2025-04",
       "endDate": "2026-12",
       "highlights": [
-        "Built evaluation and trace pipelines for Cline, the open-source coding agent that Replit acquired in December 2026.",
-        "Raised Cline’s Terminal-Bench score from 47% to 57% by analyzing failed runs and fixing the agent harness.",
+        "Led releases across VS Code, JetBrains and the CLI.",
+        "Led benchmarking, evals and recursive self-improvement for the agent harness.",
+        "Raised Cline’s Terminal-Bench score from 47% to 57% by fixing harness failures.",
+        "Built data pipelines for millions of coding agent traces.",
+        "Managed marketing, partnerships and integrations with multiple AI providers.",
         "Spoke at AI Engineer conferences about agent evaluation and agent maturity: <a href=\"https://www.youtube.com/watch?v=QuuIywMG4s8\" target=\"_blank\" rel=\"noopener noreferrer\">Evals Are Broken, Use Them Anyway</a> and <a href=\"https://www.youtube.com/watch?v=yUmS-F9IX90\" target=\"_blank\" rel=\"noopener noreferrer\">Don't Build Slop</a>."
       ]
     },
