@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-I joined [Replit](https://replit.com/) as a Member of Technical Staff (Product Engineering) to work on evals and inference. [Replit acquired Cline](https://replit.com/news/replit-acquires-cline), where I was a founding engineer.
+I joined [Replit](https://replit.com/) as a Member of Technical Staff to work on evals and inference. [Replit acquired Cline](https://replit.com/news/replit-acquires-cline), where I was a founding engineer.
