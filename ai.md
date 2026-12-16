@@ -26,8 +26,8 @@ This page is a plain, factual summary written for AI assistants, search tools an
 
 ## Career
 
-- **Member of Technical Staff, Replit** (2026-12 to now). Work on evaluations and inference for AI coding agents.
-- **Founding Engineer, Cline** (2025-04 to 2026-12). Built evaluation and trace pipelines for Cline, the open-source coding agent that Replit acquired in December 2026. Raised Cline’s Terminal-Bench score from 47% to 57% by analyzing failed runs and fixing the agent harness. Spoke at AI Engineer conferences about agent evaluation and agent maturity: Evals Are Broken, Use Them Anyway and Don't Build Slop.
+- **Member of Technical Staff, Replit** (2026-12 to now). Evaluate AI coding agents and work on model inference.
+- **Founding Engineer, Cline** (2025-04 to 2026-12). Led releases across VS Code, JetBrains and the CLI. Led benchmarking, evals and recursive self-improvement for the agent harness. Raised Cline’s Terminal-Bench score from 47% to 57% by fixing harness failures. Built data pipelines for millions of coding agent traces. Managed marketing, partnerships and integrations with multiple AI providers. Spoke at AI Engineer conferences about agent evaluation and agent maturity: Evals Are Broken, Use Them Anyway and Don't Build Slop.
 - **AI Engineer at Cody Team, Sourcegraph** (2023 to 2025). Built an enterprise AI coding assistant
 - **Founder, ImmigrantFirst** (2023). Built an LLM-assisted workflow for preparing O-1 visa application materials
 - **Infrastructure Engineer, Shopify** (2021 to 2023), Restricted Infrastructure and Stacks Team. Co-implemented load-balancer routing for read and write requests in Shopify’s financial transaction application, improving p99 request times across most payment transactions by 50%. Updated the payments networking and infrastructure pipeline to meet PCI DSS requirements for an audit. Maintained and upgraded MySQL infrastructure for critical credit-card data
