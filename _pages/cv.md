@@ -1,5 +1,5 @@
 ---
-seo_description: Ara Khan’s résumé covers his work at Cline, AI engineering projects, education at IIT Kharagpur and public talks.
+seo_description: Ara Khan works on evaluations and inference at Replit. His résumé covers his founding role at Cline, earlier work at Sourcegraph and Shopify, and conference talks.
 layout: cv
 permalink: /cv/
 title: Resume

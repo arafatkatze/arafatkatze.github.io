@@ -1,5 +1,5 @@
 ---
-seo_description: News from Ara Khan, including his move to Cline to work on AI coding agents.
+seo_description: Ara Khan joined Replit in December 2026 through its acquisition of Cline, where he was a founding engineer.
 layout: page
 title: news
 permalink: /news/

@@ -1,54 +1,25 @@
-# Bios to paste on the pages AI already reads
+# Ara Khan · profile copy
 
-AI assistants answer "who is X?" mostly from a handful of pages: GitHub,
-LinkedIn, company author pages, conference speaker pages and YouTube
-descriptions. When the same facts and links appear everywhere, they repeat
-them with confidence. Paste these yourself (they need your logins). The
-daily monitor on `/_stats` shows which sources the assistants cite, so
-start with whichever ones show up there.
+Use the [résumé](https://arafatkatze.com/cv/) for work history and the [speaker bios](https://arafatkatze.com/ai/) for introductions. Keep the original affiliations on past talks and articles.
 
-Keep the three names together somewhere on each page: **Ara Khan (Arafat
-Khan), @arafatkatze**. That one line is what lets an assistant join them up.
+## GitHub
 
-## GitHub profile settings (github.com/settings/profile)
+Lover of life and all things beautiful. Member of Technical Staff at @replit, working on evals and inference. Previously a founding engineer at @cline.
 
-- **Bio:** `Founding engineer @cline. I build and evaluate AI coding agents. Ara Khan / Arafat Khan.`
-- **Location:** `San Francisco` (currently misspelled "San Fransisco")
-- **X / Twitter username:** `arafatkatze` (currently empty)
-- README: see arafatkatze/arafatkatze#1.
+## LinkedIn
 
-## LinkedIn "About"
+I'm a Member of Technical Staff (Product Engineering) at Replit, working on evals and inference. I joined through Replit’s acquisition of Cline, where I was a founding engineer working on the agent harness and model performance.
 
-> I'm a founding engineer at Cline, the open-source AI coding agent, where I work on the agent harness, evals and model performance.
->
-> Things I'm known for:
->
-> - 88.8% on Terminal-Bench 2.1 for $49.80, from a 17-hour recursive self-improvement run where the agent improved its own harness.
-> - The hill climbing playbook: taking Cline from 47% to 57% on Terminal-Bench by reading every failed trace, then publishing the method.
-> - Open-weight agent evals with public scores and traces.
-> - Talks at AI Engineer World's Fair ("Evals Are Broken, Use Them Anyway") and AI Engineer Europe ("Don't Build Slop").
->
-> Before Cline: an enterprise AI coding assistant at Sourcegraph, and four years on payments and fraud infrastructure at Shopify. Earlier I built the TensorFlow API for Ruby.
->
-> Write-ups and talks: arafatkatze.com. Also known as Arafat Khan, @arafatkatze on X and GitHub.
+At Cline, I read every failed trace to find out where the agent got stuck. That work helped us raise its Terminal-Bench score from 47% to 57%. I’ve shared what we learned at AI Engineer, ODSC and AI Dev.
 
-Also set LinkedIn's **Website** field to `https://arafatkatze.com`.
+Before Cline, I built an enterprise coding assistant at Sourcegraph and worked on payments and fraud infrastructure at Shopify.
 
-## Cline blog author bio
+[Writing and talks](https://arafatkatze.com/) · Arafat Khan · @arafatkatze
 
-> Ara Khan is a founding engineer at Cline, working on the agent harness, evals and model performance. Ara writes about hill climbing coding agents and recursive self-improvement at [arafatkatze.com](https://arafatkatze.com). [@arafatkatze](https://x.com/arafatkatze)
+## Speaker and author bio
 
-Ask whoever runs the Cline blog to link the author name to arafatkatze.com.
+Ara Khan (Arafat Khan) is a Member of Technical Staff (Product Engineering) at Replit, where he works on evaluations and inference. He was a founding engineer at Cline, which Replit acquired in December 2026. He writes about coding agents and publishes evaluation traces and benchmark results at [arafatkatze.com](https://arafatkatze.com/).
 
-## YouTube descriptions (AI Engineer talks) and speaker pages
+## Short social bio
 
-Ask the AI Engineer team to add this to both talk descriptions and your
-speaker page:
-
-> Ara Khan (Arafat Khan, @arafatkatze) is a founding engineer at Cline, the open-source AI coding agent. Write-ups on evals, hill climbing and recursive self-improvement: https://arafatkatze.com
-
-## X profile
-
-- **Bio:** `Founding engineer @cline. Building and evaluating AI coding agents. Terminal-Bench 88.8%.`
-- **Website:** `arafatkatze.com`
-- **Name:** `Ara Khan` (the handle already carries "arafatkatze")
+Evals & inference at Replit. Previously a founding engineer at Cline, acquired by Replit.
