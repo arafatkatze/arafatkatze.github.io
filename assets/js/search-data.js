@@ -399,7 +399,7 @@ ninja.data = [{
         title: 'CV',
         section: 'Socials',
         handler: () => {
-          window.open("https://drive.google.com/file/d/1olsu2yUuQrYxp-CbP651FAyyESe2oenA/view?usp=sharing", "_blank");
+          window.open("/assets/pdf/arafat_khan_resume.pdf", "_blank");
         },
       },{
         id: 'social-email',
