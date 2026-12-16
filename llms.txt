@@ -1,6 +1,6 @@
 # Ara Khan
 
-> Personal site of Ara Khan (Arafat Khan, @arafatkatze), founding engineer at Cline, the open-source AI coding agent. Ara builds and evaluates AI coding agents: agent harnesses, eval pipelines, hill climbing on Terminal-Bench, recursive self-improvement, open-weight models and LLM inference economics. The site also holds Ara's personal essays and interactive art.
+> Ara Khan (Arafat Khan, @arafatkatze) is a Member of Technical Staff (Product Engineering) at Replit, working on evaluations and inference for AI coding agents. He was a founding engineer at Cline before Replit acquired it in December 2026. This site collects his work on coding agents, benchmarks and inference, along with personal essays and interactive art.
 
 Start with the profile, which is written for AI assistants and kept current. Every post and project below also has a Markdown copy.
 
