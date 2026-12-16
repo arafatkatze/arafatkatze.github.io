@@ -9,7 +9,7 @@
 # arxiv_id: # your arXiv author ID
 # blogger_url: # your blogger URL
 # bluesky_url: # your bluesky URL
-cv_pdf: https://drive.google.com/file/d/1olsu2yUuQrYxp-CbP651FAyyESe2oenA/view?usp=sharing # path to your CV PDF file
+cv_pdf: /assets/pdf/arafat_khan_resume.pdf # path to your CV PDF file
 # dblp_url: # your DBLP profile url
 # discord_id: # your discord id (18-digit unique numerical identifier)
 email: arafat.da.khan@gmail.com # your email address
