@@ -37,6 +37,7 @@
         "Raised Cline’s Terminal-Bench score from 47% to 57% by fixing harness failures.",
         "Built data pipelines for millions of coding agent traces.",
         "Managed marketing, partnerships and integrations with multiple AI providers.",
+        "Optimized multi-provider inference routing, supporting $50M+ in estimated inference usage across providers.",
         "Spoke at AI Engineer conferences about agent evaluation and agent maturity: <a href=\"https://www.youtube.com/watch?v=QuuIywMG4s8\" target=\"_blank\" rel=\"noopener noreferrer\">Evals Are Broken, Use Them Anyway</a> and <a href=\"https://www.youtube.com/watch?v=yUmS-F9IX90\" target=\"_blank\" rel=\"noopener noreferrer\">Don't Build Slop</a>."
       ]
     },
