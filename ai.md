@@ -93,6 +93,7 @@ Ara also writes personal essays and makes interactive art on this site, which sa
 - [With or Without You](https://arafatkatze.com/philosophy/2025/01/10/with-or-without-you.html) (2025): Finding your tribe by seeking those who do weird shit with or without you
 - [The Bike Trip that Never Was](https://arafatkatze.com/philosophy/2024/12/20/bike-trip-that-never-was.html) (2024): Choosing between a cross-continental bike trip and building AGI
 - [Faith is All You Need](https://arafatkatze.com/philosophy/2024/12/15/faith-is-all-you-need.html) (2024): Why belief in your work transforms everything
+- [4MB backyard](https://arafatkatze.com/kubota/): We turned a real backyard into a tractor game for a $16 touchscreen.
 - [Cline's Analog Art](https://arafatkatze.com/projects/ClineAnalogArt/): On loneliness, soulfulness, and making beautiful things with your hands while building the future
 - [arOS](https://arafatkatze.com/desktop/): my whole website, reimagined as a tiny desktop operating system. drag the windows around.
 - [White Shirt Project](https://arafatkatze.com/projects/communalArt/)

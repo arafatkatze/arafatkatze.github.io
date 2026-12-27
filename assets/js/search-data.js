@@ -284,7 +284,12 @@ ninja.data = [{
             },},{id: "news-i-joined-replit-as-a-member-of-technical-staff-to-work-on-evals-and-inference-replit-acquired-cline-where-i-was-a-founding-engineer",
           title: 'I joined Replit as a Member of Technical Staff to work on evals...',
           description: "",
-          section: "News",},{id: "projects-agentic-ai-writings",
+          section: "News",},{id: "projects-4mb-backyard",
+          title: '4MB backyard',
+          description: "We turned a real backyard into a tractor game for a $16 touchscreen.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4mb-backyard/";
+            },},{id: "projects-agentic-ai-writings",
           title: 'Agentic AI writings',
           description: "Essays and short posts on coding agents, self-hosted inference, model evaluation and AI safety.",
           section: "Projects",handler: () => {
