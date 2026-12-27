@@ -23,17 +23,7 @@ display_categories: [work, art]
     <h2 class="project-category-title">{{ category | capitalize }}</h2>
     <div class="project-card-grid">
       {% for project in cat_projects %}
-        {% if project.video_url %}
-          <div class="project-with-video">
-            {% include project-card.liquid project=project %}
-            <a class="project-watch" href="{{ project.video_url | escape }}" aria-label="Watch {{ project.title | escape }} on YouTube">
-              <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 1l10 6-10 6z"/></svg>
-              Watch on YouTube
-            </a>
-          </div>
-        {% else %}
-          {% include project-card.liquid project=project %}
-        {% endif %}
+        {% include project-card.liquid project=project %}
       {% endfor %}
     </div>
   </section>
