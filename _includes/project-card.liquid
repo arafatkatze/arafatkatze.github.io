@@ -1,3 +1,4 @@
+{% capture card %}
 <a
   class="project-card"
   href="{% if include.project.redirect %}{{ include.project.redirect }}{% else %}{{ include.project.url | relative_url }}{% endif %}"
@@ -16,3 +17,17 @@
     {% endif %}
   </div>
 </a>
+{% endcapture %}
+{% if include.project.video_url %}
+  <div class="project-with-video">
+    {{ card }}
+    <a class="project-watch" href="{{ include.project.video_url | escape }}" aria-label="Watch {{ include.project.title | escape }} on YouTube">
+      <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" fill="currentColor">
+        <path d="M1 1l10 6-10 6z"/>
+      </svg>
+      Watch on YouTube
+    </a>
+  </div>
+{% else %}
+  {{ card }}
+{% endif %}
