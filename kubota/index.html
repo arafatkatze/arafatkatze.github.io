@@ -108,10 +108,26 @@
         background: #8d2b04;
         text-decoration: none;
       }
-      img {
+      .film {
         display: block;
         width: 100%;
         height: auto;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 12px;
+        background: #151515;
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        font-size: 15px;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
       }
       .story {
         max-width: 66ch;
@@ -141,7 +157,7 @@
       .toolbar {
         margin-bottom: 12px;
       }
-      iframe {
+      #tractor iframe {
         display: block;
         width: 100%;
         height: clamp(620px, 82vh, 920px);
@@ -174,10 +190,6 @@
         .intro p {
           margin: 16px 0 20px;
         }
-        .intro img {
-          max-width: 470px;
-          margin: auto;
-        }
         .story {
           line-height: 1.55;
         }
@@ -186,14 +198,14 @@
           gap: 6px;
           flex-wrap: wrap;
         }
-        iframe {
+        #tractor iframe {
           height: 84vh;
           height: 84svh;
           min-height: 540px;
         }
       }
       @media (max-width: 380px) {
-        iframe {
+        #tractor iframe {
           width: 100vw;
           margin-inline: -4vw;
           border: 0;
@@ -216,9 +228,21 @@
               We celebrated Christmas by turning an entire backyard into an open-world tractor game and playing it on a $16 touchscreen with half a
               megabyte of RAM and 4 MB of storage.
             </p>
-            <a class="jump" href="#tractor">Explore the tractor <span aria-hidden="true">↓</span></a>
+            <div class="links">
+              <a class="jump" href="#tractor">Explore the tractor <span aria-hidden="true">↓</span></a>
+              <a href="https://youtu.be/9nKH0FwiQKs">Watch on YouTube</a>
+            </div>
           </div>
-          <img src="bx23s.webp" alt="A 3D model of the orange Kubota BX23S with its front loader and backhoe" width="1440" height="810">
+          <iframe
+            class="film"
+            title="4MB backyard on YouTube"
+            src="https://www.youtube-nocookie.com/embed/9nKH0FwiQKs?playsinline=1"
+            width="1280"
+            height="720"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
         </div>
         <div class="story">
           <p>
