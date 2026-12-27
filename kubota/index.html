@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A backyard in 4 MB · Ara Khan</title>
+    <meta
+      name="description"
+      content="How a Christmas ride on a Kubota BX23S became an open-world game on a $16 touchscreen. Take the tractor apart in 3D or drive it around the yard."
+    >
+    <link rel="canonical" href="https://arafatkatze.com/kubota/">
+    <meta property="og:title" content="A backyard in 4 MB">
+    <meta property="og:description" content="We turned a backyard into a tractor game for a $16 touchscreen.">
+    <meta property="og:image" content="https://arafatkatze.com/kubota/bx23s.webp">
+    <meta name="theme-color" content="#faf9f4">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #faf9f4;
+        color: #21271f;
+        font:
+          17px/1.62 system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main,
+      header {
+        width: min(1200px, 92%);
+        margin: auto;
+      }
+      header,
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 550;
+      }
+      header {
+        padding: 14px 0;
+        border-bottom: 1px solid #dadbd1;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      header a,
+      .toolbar a,
+      .jump {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: none;
+        gap: 8px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      iframe:focus-visible {
+        outline: 3px solid #176399;
+        outline-offset: 4px;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        align-items: center;
+        gap: 2%;
+        padding: clamp(40px, 5vw, 78px) 0;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font:
+          normal clamp(44px, 5.4vw, 72px) / 1.06 Georgia,
+          serif;
+        letter-spacing: -0.054em;
+        text-wrap: balance;
+      }
+      em {
+        white-space: nowrap;
+      }
+      em,
+      .story a,
+      .toolbar a {
+        color: #ac3908;
+      }
+      .intro p {
+        margin: 22px 0 26px;
+        font-size: clamp(18px, 1.55vw, 22px);
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+      .jump {
+        padding: 12px 19px;
+        border-radius: 8px;
+        background: #ab3708;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        gap: 15px;
+      }
+      .jump:hover {
+        background: #8d2b04;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .story {
+        max-width: 66ch;
+        margin: 0 auto;
+        font:
+          normal clamp(19px, 1.55vw, 22px) / 1.62 Georgia,
+          serif;
+      }
+      .story p {
+        margin: 0 0 1.15em;
+      }
+      .story p:last-child {
+        border-left: 3px solid #db500e;
+        padding-left: 1em;
+        font-size: 1.15em;
+        line-height: 1.4;
+        font-style: italic;
+      }
+      section {
+        margin: clamp(44px, 6vw, 90px) 0 28px;
+        scroll-margin-top: 8px;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 38px);
+        letter-spacing: -0.035em;
+      }
+      .toolbar {
+        margin-bottom: 12px;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: clamp(620px, 82vh, 920px);
+        height: clamp(620px, 82svh, 920px);
+        background: white;
+        border: 1px solid #d6d6ce;
+        border-radius: 12px;
+      }
+      .back {
+        display: inline-block;
+        padding: 14px 0;
+        font-size: 15px;
+      }
+      @media (max-width: 800px) {
+        main,
+        header {
+          width: min(92%, 640px);
+        }
+        header {
+          padding: 6px 0;
+        }
+        h1 {
+          font-size: clamp(36px, 11vw, 58px);
+        }
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 32px 0;
+        }
+        .intro p {
+          margin: 16px 0 20px;
+        }
+        .intro img {
+          max-width: 470px;
+          margin: auto;
+        }
+        .story {
+          line-height: 1.55;
+        }
+        .toolbar {
+          font-size: 14px;
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        iframe {
+          height: 84vh;
+          height: 84svh;
+          min-height: 540px;
+        }
+      }
+      @media (max-width: 380px) {
+        iframe {
+          width: 100vw;
+          margin-inline: -4vw;
+          border: 0;
+          border-radius: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/"><span aria-hidden="true">←</span> Ara Khan</a>
+      <a href="https://github.com/arafatkatze/rocky-tractor">Source code <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <article id="story">
+        <div class="intro">
+          <div>
+            <h1>A backyard in <em>4 MB</em></h1>
+            <p>
+              We celebrated Christmas by turning an entire backyard into an open-world tractor game and playing it on a $16 touchscreen with half a
+              megabyte of RAM and 4 MB of storage.
+            </p>
+            <a class="jump" href="#tractor">Explore the tractor <span aria-hidden="true">↓</span></a>
+          </div>
+          <img src="bx23s.webp" alt="A 3D model of the orange Kubota BX23S with its front loader and backhoe" width="1440" height="810">
+        </div>
+        <div class="story">
+          <p>
+            My girlfriend’s grandpa took me out on his tractor and let me dig with the backhoe, something I’d wanted to do since I was a kid. I got
+            curious about how it worked, found Kubota’s public parts diagrams, and used them to make an interactive 3D model of the tractor.
+          </p>
+          <p>
+            I then took a video of the yard and used Codex to analyze it frame by frame and turn it into an open-world game where I could drive a
+            replica of the tractor.
+          </p>
+          <p>
+            My girlfriend’s dad had given me an ESP32 with a 3D-printed frame. We connected it to a virtual machine and hooked up an Xbox controller
+            to play the game. It worked great, but it needed an internet connection and a controller.
+          </p>
+          <p>So we started an RSI-style compression loop until the game was small enough to fit in the device’s 4 MB of storage.</p>
+          <p>
+            I’m <a href="https://github.com/arafatkatze/rocky-tractor/tree/main/rocky/tractor">open sourcing the ESP32 code</a>. The whole thing runs
+            locally, controlled with just a stylus or pencil. Making a 3D simulation of our reality run on a $16 device is the closest I’ve felt to
+            the singularity.
+          </p>
+          <p>What are the odds that my reality is a game on somebody else’s $16 device?</p>
+        </div>
+      </article>
+      <section id="tractor" aria-labelledby="model">
+        <div class="toolbar">
+          <h2 id="model">Kubota BX23S</h2>
+          <a href="https://kubota-bt603.netlify.app/" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a>
+        </div>
+        <iframe
+          title="Interactive Kubota BX23S parts guide and tractor game"
+          src="https://kubota-bt603.netlify.app/"
+          loading="lazy"
+          allow="fullscreen; gamepad"
+          allowfullscreen
+        ></iframe>
+        <a class="back" href="#story">Back to the story ↑</a>
+      </section>
+    </main>
+  </body>
+</html>
