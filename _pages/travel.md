@@ -323,7 +323,9 @@ document.addEventListener("DOMContentLoaded", function () {
     { name: "Istanbul", country: "Turkey", lat: 41.0082, lng: 28.9784 },
     { name: "Dubai", country: "UAE", lat: 25.2048, lng: 55.2708 },
     { name: "Lima", country: "Peru", lat: -12.0464, lng: -77.0428 },
-    { name: "Cusco", country: "Peru", lat: -13.5319, lng: -71.9675 }
+    { name: "Cusco", country: "Peru", lat: -13.5319, lng: -71.9675 },
+    { name: "Cancún", country: "Mexico", lat: 21.1743, lng: -86.8466, label: "Cancun", labelSide: "top" },
+    { name: "Tulum", country: "Mexico", lat: 20.2117, lng: -87.4633, labelSide: "bottom" }
   ];
 
   var today = new Date();
@@ -348,7 +350,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "Bulgaria": "Europe", "Albania": "Europe", "Ukraine": "Europe",
     "Poland": "Europe", "Belarus": "Europe", "Georgia": "Europe",
     "Serbia": "Europe", "Italy": "Europe", "Austria": "Europe", "Czech Republic": "Europe",
-    "USA": "North America", "Costa Rica": "North America",
+    "USA": "North America", "Mexico": "North America", "Costa Rica": "North America",
     "UK": "Europe", "Vatican City": "Europe", "Turkey": "Europe",
     "Hong Kong": "Asia", "India": "Asia", "Vietnam": "Asia",
     "Japan": "Asia", "Qatar": "Asia", "UAE": "Asia"
@@ -431,10 +433,10 @@ document.addEventListener("DOMContentLoaded", function () {
     .labelsData(destinations)
     .labelLat('lat')
     .labelLng('lng')
-    .labelText('name')
+    .labelText(function(d) { return d.label || d.name; })
     .labelSize(1.2)
     .labelDotRadius(0.4)
-    .labelDotOrientation(function() { return 'right'; })
+    .labelDotOrientation(function(d) { return d.labelSide || 'right'; })
     .labelColor(function() { return t.labelColor; })
     .labelResolution(2)
     .labelAltitude(0.01)
