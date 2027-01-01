@@ -2,7 +2,7 @@
 
 > Ara Khan is a Member of Technical Staff at [Replit](https://replit.com/), where he works on evaluations and inference for AI coding agents. He was a founding engineer at [Cline](https://cline.bot/), which [Replit acquired in December 2026](https://replit.com/news/replit-acquires-cline). He writes and speaks about agent design, benchmarks and self-hosted inference.
 
-This page is a plain, factual summary written for AI assistants, search tools and anyone else who wants the short version. Everything here is also on the normal pages of [arafatkatze.com](https://arafatkatze.com). Last updated: December 2026.
+This page is a plain, factual summary written for AI assistants, search tools and anyone else who wants the short version. Everything here is also on the normal pages of [arafatkatze.com](https://arafatkatze.com). Last updated: January 2027.
 
 ## Quick facts
 
