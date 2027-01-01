@@ -1,9 +1,10 @@
 ---
-seo_description: Explore Ara Khan’s travels on an interactive globe and trace his journeys by date.
+seo_description: Explore Ara Khan’s travels on an interactive globe and follow the routes between destinations.
 layout: page
 title: Travel
 permalink: /travel/
 nav: true
+travel_globe: true
 nav_order: 6
 ---
 
@@ -113,6 +114,15 @@ nav_order: 6
     }
   }
 
+  .travel-error {
+    position: absolute;
+    top: 48%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    z-index: 12;
+  }
+
   .travel-scanline {
     position: absolute;
     top: 0;
@@ -215,6 +225,29 @@ nav_order: 6
     transition: color 0.5s ease;
   }
 
+  @media (max-width: 767px) {
+    .travel-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .travel-stat-card {
+      padding: 14px 0;
+    }
+    .travel-stat-label {
+      letter-spacing: 1px;
+      font-size: 9px;
+    }
+    .travel-hud {
+      padding: 12px;
+    }
+    .travel-hud-left, .travel-hud-right {
+      padding: 6px;
+    }
+    .travel-hud-sub, .travel-hud-status {
+      letter-spacing: 0;
+    }
+  }
+
   .globe-tooltip {
     background: rgba(10, 10, 15, 0.92) !important;
     backdrop-filter: blur(8px);
@@ -264,16 +297,16 @@ nav_order: 6
   <div class="travel-scanline"></div>
   <div class="travel-corners"></div>
   <div class="travel-corners-bottom"></div>
-  <div id="globe-container"></div>
+  <div id="globe-container" role="region" aria-label="Interactive travel globe"></div>
+  <p class="travel-error" hidden>The globe couldn’t load. <a href="{{ page.url | relative_url }}">Try again</a></p>
 </div>
 
 <div class="travel-stats" id="travel-stats"></div>
 
 </div>
 
-<script src="//unpkg.com/globe.gl@2.41.4/dist/globe.gl.min.js"></script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
   var destinations = [
     { name: "Hong Kong", country: "Hong Kong", lat: 22.3193, lng: 114.1694 },
     { name: "Zurich", country: "Switzerland", lat: 47.3769, lng: 8.5417 },
@@ -325,7 +358,9 @@ document.addEventListener("DOMContentLoaded", function () {
     { name: "Lima", country: "Peru", lat: -12.0464, lng: -77.0428 },
     { name: "Cusco", country: "Peru", lat: -13.5319, lng: -71.9675 },
     { name: "Cancún", country: "Mexico", lat: 21.1743, lng: -86.8466, label: "Cancun", labelSide: "top" },
-    { name: "Tulum", country: "Mexico", lat: 20.2117, lng: -87.4633, labelSide: "bottom" }
+    { name: "Tulum", country: "Mexico", lat: 20.2117, lng: -87.4633, labelSide: "bottom" },
+    { name: "Detroit", country: "USA", lat: 42.33143, lng: -83.04575, labelSide: "bottom" },
+    { name: "Washington, D.C.", country: "USA", lat: 38.89511, lng: -77.03637, labelSide: "bottom" }
   ];
 
   var today = new Date();
@@ -371,133 +406,131 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var containerEl = document.getElementById('globe-container');
 
-  var arcsData = [];
-  for (var i = 0; i < destinations.length - 1; i++) {
-    arcsData.push({
-      startLat: destinations[i].lat,
-      startLng: destinations[i].lng,
-      endLat: destinations[i + 1].lat,
-      endLng: destinations[i + 1].lng
-    });
+  const error = document.querySelector(".travel-error");
+  function showError() {
+    error.hidden = false;
   }
 
-  var preloadDay = new Image();
-  preloadDay.src = 'https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860190/site/travel/earth-blue-marble.jpg';
-  var preloadNight = new Image();
-  preloadNight.src = 'https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860190/site/travel/earth-night.jpg';
-
-  var nightSkyUrl = 'https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860191/site/travel/night-sky.png';
-
-  var themes = {
-    dark: {
-      globeImage: 'https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860190/site/travel/earth-night.jpg',
-      pointColor: '#e8a6a6',
-      labelColor: 'rgba(232, 166, 166, 0.75)',
-      arcColor: 'rgba(232, 166, 166, 0.3)',
-      atmosphereColor: '#e8a6a6',
-      atmosphereAltitude: 0.2
-    },
-    light: {
-      globeImage: 'https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860190/site/travel/earth-blue-marble.jpg',
-      pointColor: '#e8a6a6',
-      labelColor: 'rgba(232, 166, 166, 0.75)',
-      arcColor: 'rgba(232, 166, 166, 0.3)',
-      atmosphereColor: '#6bb3d9',
-      atmosphereAltitude: 0.18
-    }
+  const theme = () => document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  const texture = (full = false) => {
+    const file = theme() === "dark" ? "earth-night.jpg" : "earth-blue-marble.jpg";
+    const size = full ? "q_auto,f_auto" : "w_2048,q_86,f_webp";
+    return "https://res.cloudinary.com/dozxd4znm/image/upload/" + size + "/v1794860190/site/travel/" + file;
   };
 
-  function getTheme() {
-    return document.documentElement.getAttribute('data-theme') || 'dark';
-  }
+  // Begin decoding the active texture while the renderer downloads.
+  const earth = new Image();
+  earth.crossOrigin = "anonymous";
+  earth.fetchPriority = "high";
+  earth.onerror = showError;
+  earth.src = texture();
 
-  var currentTheme = getTheme();
-  var t = themes[currentTheme] || themes.dark;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const script = document.createElement("script");
+  script.src = document.getElementById("travel-engine").href;
+  script.fetchPriority = "high";
+  script.onerror = showError;
+  script.onload = () => {
+    try {
+      initGlobe();
+    } catch (err) {
+      showError();
+      console.error(err);
+    }
+  };
+  document.head.append(script);
 
-  var globe = Globe()
-    .globeImageUrl(t.globeImage)
-    .backgroundImageUrl(nightSkyUrl)
-    .pointsData(destinations)
-    .pointLat('lat')
-    .pointLng('lng')
-    .pointAltitude(0.06)
-    .pointRadius(0.35)
-    .pointColor(function() { return t.pointColor; })
-    .pointLabel(function(d) {
-      return '<div class="globe-tooltip">' +
-        '<strong>' + d.name + '</strong><br>' +
-        '<span class="tt-country">' + d.country + '</span>' +
-        (d.note ? '<div class="tt-note">' + d.note + '</div>' : '') +
-        '</div>';
-    })
-    .labelsData(destinations)
-    .labelLat('lat')
-    .labelLng('lng')
-    .labelText(function(d) { return d.label || d.name; })
-    .labelSize(1.2)
-    .labelDotRadius(0.4)
-    .labelDotOrientation(function(d) { return d.labelSide || 'right'; })
-    .labelColor(function() { return t.labelColor; })
-    .labelResolution(2)
-    .labelAltitude(0.01)
-    .arcsData(arcsData)
-    .arcColor(function() { return [t.arcColor, t.arcColor]; })
-    .arcAltitudeAutoScale(0.3)
-    .arcStroke(0.4)
-    .arcDashLength(0.4)
-    .arcDashGap(0.2)
-    .arcDashAnimateTime(2000)
-    .atmosphereColor(t.atmosphereColor)
-    .atmosphereAltitude(t.atmosphereAltitude)
-    .width(containerEl.offsetWidth)
-    .height(containerEl.offsetHeight)
-    (containerEl);
+  function initGlobe() {
+    const arcsData = destinations.slice(1).map((end, i) => ({
+      startLat: destinations[i].lat, startLng: destinations[i].lng, endLat: end.lat, endLng: end.lng
+    }));
+    const sky = "https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860191/site/travel/night-sky.png";
+    const globe = Globe({ animateIn: false })
+      .globeImageUrl(texture())
+      .onGlobeReady(() => {
+        // Show Earth immediately while the full star field streams in.
+        globe.backgroundImageUrl(sky);
+      })
+      .pointsData(destinations)
+      .pointsTransitionDuration(0)
+      .pointAltitude(0.06)
+      .pointRadius(0.35)
+      .pointColor(() => "#e8a6a6")
+      .pointLabel(d => '<div class="globe-tooltip"><strong>' + d.name + '</strong><br><span class="tt-country">' + d.country + '</span></div>')
+      .labelsData(destinations)
+      .labelsTransitionDuration(0)
+      .labelText(d => d.label || d.name)
+      .labelSize(1.2)
+      .labelDotRadius(0.4)
+      .labelDotOrientation(d => d.labelSide || "right")
+      .labelColor(() => "rgba(232, 166, 166, 0.75)")
+      .labelResolution(2)
+      .labelAltitude(0.01)
+      .arcsData(arcsData)
+      .arcsTransitionDuration(0)
+      .arcColor(() => "rgba(232, 166, 166, 0.3)")
+      .arcAltitudeAutoScale(0.3)
+      .arcStroke(0.4)
+      .arcDashLength(0.4)
+      .arcDashGap(0.2)
+      .arcDashAnimateTime(motion.matches ? 0 : 2000)
+      .atmosphereColor(theme() === "dark" ? "#e8a6a6" : "#6bb3d9")
+      .atmosphereAltitude(theme() === "dark" ? 0.2 : 0.18)
+      .width(containerEl.clientWidth)
+      .height(containerEl.clientHeight)
+      (containerEl);
 
-  globe.controls().autoRotate = true;
-  globe.controls().autoRotateSpeed = 0.4;
-  globe.controls().enableDamping = true;
-  globe.controls().dampingFactor = 0.1;
+    const controls = globe.controls();
+    controls.autoRotate = !motion.matches;
+    controls.autoRotateSpeed = 0.4;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.1;
+    globe.pointOfView({ lat: 30, lng: -40, altitude: 2.2 });
+    let timer;
+    globe.onPointClick(d => {
+      controls.autoRotate = false;
+      globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.5 }, motion.matches ? 0 : 750);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        controls.autoRotate = !motion.matches;
+        controls.autoRotateSpeed = 0.2;
+      }, 4000);
+    });
 
-  globe.pointOfView({ lat: 30, lng: -40, altitude: 2.2 });
-
-  function applyGlobeTheme(theme) {
-    var t = themes[theme] || themes.dark;
-    globe
-      .globeImageUrl(t.globeImage)
-      .pointColor(function() { return t.pointColor; })
-      .labelColor(function() { return t.labelColor; })
-      .arcColor(function() { return [t.arcColor, t.arcColor]; })
-      .atmosphereColor(t.atmosphereColor)
-      .atmosphereAltitude(t.atmosphereAltitude);
-  }
-
-  var observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(m) {
-      if (m.attributeName === 'data-theme') {
-        var newTheme = getTheme();
-        if (newTheme !== currentTheme) {
-          currentTheme = newTheme;
-          applyGlobeTheme(newTheme);
-        }
+    let full = false;
+    globe.onZoom(({ altitude }) => {
+      if (!full && altitude < 1.95) {
+        full = true;
+        globe.globeImageUrl(texture(true));
       }
     });
-  });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    let currentTheme = theme();
+    new MutationObserver(() => {
+      if (theme() === currentTheme) return;
+      currentTheme = theme();
+      const night = currentTheme === "dark";
+      globe.globeImageUrl(texture(full)).atmosphereColor(night ? "#e8a6a6" : "#6bb3d9").atmosphereAltitude(night ? 0.2 : 0.18);
+    }).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 
-  window.addEventListener('resize', function() {
-    globe.width(containerEl.offsetWidth);
-    globe.height(containerEl.offsetHeight);
-  });
+    new ResizeObserver(() => {
+      globe.width(containerEl.clientWidth).height(containerEl.clientHeight);
+    }).observe(containerEl);
 
-  function flyToPoint(d) {
-    globe.controls().autoRotate = false;
-    globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.5 }, 1200);
-    setTimeout(function() {
-      globe.controls().autoRotate = true;
-      globe.controls().autoRotateSpeed = 0.2;
-    }, 4000);
+    motion.addEventListener("change", () => {
+      controls.autoRotate = !motion.matches;
+      globe.arcDashAnimateTime(motion.matches ? 0 : 2000);
+    });
+
+    let visible = true;
+    function syncAnimation() {
+      if (visible && !document.hidden) globe.resumeAnimation();
+      else globe.pauseAnimation();
+    }
+    document.addEventListener("visibilitychange", syncAnimation);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncAnimation();
+    }).observe(containerEl);
   }
-
-  globe.onPointClick(function(point) { flyToPoint(point); });
-});
+})();
 </script>
