@@ -298,7 +298,7 @@ nav_order: 6
   <div class="travel-corners"></div>
   <div class="travel-corners-bottom"></div>
   <div id="globe-container" role="region" aria-label="Interactive travel globe"></div>
-  <p class="travel-error" hidden>The globe couldn’t load. <a href="{{ page.url | relative_url }}">Try again</a></p>
+  <p class="travel-error" hidden>The globe couldn’t load. <button type="button">Try again</button></p>
 </div>
 
 <div class="travel-stats" id="travel-stats"></div>
@@ -407,16 +407,23 @@ nav_order: 6
   var containerEl = document.getElementById('globe-container');
 
   const error = document.querySelector(".travel-error");
+  error.querySelector("button").addEventListener("click", () => location.reload());
   function showError() {
     error.hidden = false;
   }
 
   const theme = () => document.documentElement.dataset.theme === "light" ? "light" : "dark";
-  const texture = (full = false) => {
-    const file = theme() === "dark" ? "earth-night.jpg" : "earth-blue-marble.jpg";
-    const size = full ? "q_auto,f_auto" : "w_2048,q_86,f_webp";
-    return "https://res.cloudinary.com/dozxd4znm/image/upload/" + size + "/v1794860190/site/travel/" + file;
+  const textures = {
+    dark: {
+      initial: "https://res.cloudinary.com/dozxd4znm/image/upload/w_2048,q_86,f_webp/v1794860190/site/travel/earth-night.jpg",
+      full: "https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860190/site/travel/earth-night.jpg"
+    },
+    light: {
+      initial: "https://res.cloudinary.com/dozxd4znm/image/upload/w_2048,q_86,f_webp/v1794860190/site/travel/earth-blue-marble.jpg",
+      full: "https://res.cloudinary.com/dozxd4znm/image/upload/q_auto,f_auto/v1794860190/site/travel/earth-blue-marble.jpg"
+    }
   };
+  const texture = (full = false) => textures[theme()][full ? "full" : "initial"];
 
   // Begin decoding the active texture while the renderer downloads.
   const earth = new Image();
